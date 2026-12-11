@@ -28,7 +28,7 @@ header .sub{color:var(--mute);font-size:14px}
 #sync i{width:8px;height:8px;border-radius:50%;background:var(--mute);display:inline-block}
 #sync.ok i{background:var(--good)}#sync.busy i{background:var(--mid)}#sync.err i{background:var(--bad)}
 nav{position:fixed;inset:auto 0 0 0;background:#151517;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:9;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;max-width:180px;background:none;border:0;padding:12px 4px;min-height:60px;font-size:16px;color:var(--mute);border-top:3px solid transparent}
+nav button{flex:1;max-width:170px;background:none;border:0;padding:12px 4px;min-height:60px;font-size:16px;color:var(--mute);border-top:3px solid transparent}
 nav button.on{color:var(--ink);border-top-color:var(--acc)}
 main{padding-block:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
@@ -128,6 +128,9 @@ svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
 .pkd{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;font-size:13px;padding:4px 0 10px;color:var(--mute)}
 .pkd b{color:var(--ink);font-weight:600}
 .pkd[hidden]{display:none}
+.nut[hidden]{display:none}
+.mbtn{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}.seg button{background:none;border:0;padding:8px 14px;min-height:44px}.seg button.on{background:var(--acc);color:#140700;font-weight:600}
 #micro .hb{grid-template-columns:96px minmax(0,1fr) 140px}
 #micro .hb .v{white-space:nowrap}
 @media(max-width:500px){#micro .hb{grid-template-columns:84px minmax(0,1fr) 118px;font-size:13px}}
@@ -137,7 +140,7 @@ svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
 .hb.over .t b{background:var(--bad)}.hb.ok .t b{background:var(--good)}
 .cmp td.n{font-weight:700}
 .warn{background:#3a2a0a;border:1px solid #6b4e12;border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
-@media(max-width:600px){nav button{font-size:14px}.rate button{min-height:44px;font-size:14px}}
+@media(max-width:600px){nav button{font-size:13px;padding-inline:2px}.rate button{min-height:44px;font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.bar b{transition:width .3s}}
 </style>
 </head>
@@ -152,6 +155,7 @@ svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
   <button data-v="woche">Verlauf</button>
   <button data-v="training">Training</button>
   <button data-v="ernaehrung">Mealplan</button>
+  <button data-v="supps">Supps</button>
   <button data-v="mehr">Mehr</button>
 </nav>
 <div id="timer" hidden role="timer" aria-live="polite"><span id="tn"></span><b id="tt">0:00</b><button data-t="30">+30 s</button><button data-t="stop">Stopp</button></div>
@@ -192,8 +196,23 @@ const TPL_FOODS={list:[
 const TPL_MEALS={meals:[
  {name:'Mahlzeit 1',items:[{n:'Haferflocken',g:50},{n:'Whey',g:35},{n:'Nussmus',g:10},{n:'Heidelbeeren',g:150}],alt:''},
  {name:'Mahlzeit 2',items:[{n:'Reis',g:70},{n:'Whey',g:30},{n:'Heidelbeeren',g:150}],alt:''},
- {name:'Mahlzeit 3',items:[{n:'Reis',g:200},{n:'leanes Fleisch',g:100},{n:'Olivenöl',g:10},{n:'Kaisergemüse',g:100}],alt:''}]};
-const TPL_SUPPS={list:[{n:'Omega 3',d:'2 g',t:''},{n:'Vitamin D3',d:'5000 IE',t:''}]};
+ {name:'Mahlzeit 3',items:[{n:'Reis',g:200},{n:'leanes Fleisch',g:100},{n:'Olivenöl',g:10},{n:'Kaisergemüse',g:100}],alt:''},
+ {name:'Mahlzeit 4',items:[{n:'Reis',g:200},{n:'leanes Fleisch',g:100},{n:'Olivenöl',g:10},{n:'Kaisergemüse',g:100}],alt:''}],m4:1};
+const TPL_SUPPS={list:[{n:'Omega 3',d:'2 g',t:'',mi:{}},{n:'Vitamin D3',d:'5000 IE',t:'',mi:{vD:125}}]};
+const SC=(c,n,d,mi,x)=>({cat:c,n,d,mi,x:x||''});
+const SUPCAT=[
+ SC('Vitamin D','Vitamin D3 1000 IE','1 Tablette',{vD:25}),SC('Vitamin D','Vitamin D3 2000 IE','1 Tablette',{vD:50}),SC('Vitamin D','Vitamin D3 5000 IE','1 Tablette',{vD:125}),
+ SC('Vitamin D','Vitamin D3 + K2 (2000 IE + 100 µg)','1 Kapsel / 1 Tropfen',{vD:50},'Vitamin K2 100 µg'),SC('Vitamin D','Vitamin D3 + K2 (5000 IE + 100 µg)','1 Kapsel / 1 Tropfen',{vD:125},'Vitamin K2 100 µg'),
+ SC('Omega-3','Omega-3 Fischöl (500 mg EPA+DHA)','Tagesdosis',{O3:500}),SC('Omega-3','Omega-3 Fischöl (1000 mg EPA+DHA)','Tagesdosis',{O3:1000}),SC('Omega-3','Omega-3 Algenöl (500 mg EPA+DHA)','Tagesdosis',{O3:500}),
+ SC('Mineralstoffe','Magnesium 200 mg','Tagesdosis',{Mg:200}),SC('Mineralstoffe','Magnesium 300 mg','Tagesdosis',{Mg:300}),SC('Mineralstoffe','Magnesium 400 mg','Tagesdosis',{Mg:400}),
+ SC('Mineralstoffe','Zink 10 mg','1 Tablette',{Zn:10}),SC('Mineralstoffe','Zink 25 mg','1 Tablette',{Zn:25}),SC('Mineralstoffe','Eisen 14 mg','1 Tablette',{Fe:14}),
+ SC('Mineralstoffe','Calcium 500 mg','1 Tablette',{Ca:500}),SC('Mineralstoffe','Kalium 500 mg','Tagesdosis',{K:500}),SC('Mineralstoffe','Selen 100 µg','1 Tablette',{},'Selen 100 µg'),SC('Mineralstoffe','Jod 150 µg','1 Tablette',{},'Jod 150 µg'),
+ SC('Mineralstoffe','ZMA (Zink 30 mg, Magnesium 450 mg, B6 10,5 mg)','Tagesdosis',{Zn:30,Mg:450},'Vitamin B6 10,5 mg'),
+ SC('Vitamine','Vitamin C 500 mg','1 Kapsel',{vC:500}),SC('Vitamine','Vitamin C 1000 mg','1 Kapsel',{vC:1000}),SC('Vitamine','Vitamin B12 500 µg','1 Tablette',{B12:500}),SC('Vitamine','Vitamin B12 1000 µg','1 Tablette',{B12:1000}),
+ SC('Vitamine','Folsäure 400 µg','1 Tablette',{fol:400}),SC('Vitamine','Vitamin-B-Komplex (100 % NRV)','1 Kapsel',{B12:2.5,fol:200},'B1 1,1 mg, B2 1,4 mg, B6 1,4 mg, Niacin 16 mg, Biotin 50 µg, Pantothensäure 6 mg'),
+ SC('Multivitamin','Multivitamin (Vitamine 100 % NRV, Zink 10 mg, Eisen 14 mg)','1 Tablette',{vA:800,vD:5,vE:12,vC:80,B12:2.5,fol:200,Zn:10,Fe:14},'B1, B2, B6, Niacin, Biotin, Pantothensäure, Vitamin K je 100 % NRV'),
+ SC('Sport','Kreatin-Monohydrat 5 g','5 g',{}),SC('Sport','Elektrolyte (500 mg Natrium, 300 mg Kalium, 100 mg Magnesium)','1 Portion',{salt:1.27,K:300,Mg:100}),SC('Sport','Koffein 200 mg','1 Tablette',{},'Koffein 200 mg')];
+const UL={vD:[100,'Vitamin D'],Zn:[25,'Zink'],Mg:[250,'Magnesium (aus Supplements)'],vA:[3000,'Vitamin A'],fol:[1000,'Folsäure'],Fe:[45,'Eisen'],Ca:[2500,'Calcium'],vE:[300,'Vitamin E']};
 
 // ---------- state & storage ----------
 const S={days:{},plan:null,foods:null,meals:null,supps:null,goals:null};
@@ -238,7 +257,7 @@ function loadLocal(){
 
 // ---------- routing ----------
 let view='heute',cur=ymd(new Date());
-const VIEWS={heute:rHeute,woche:rWoche,training:rTraining,ernaehrung:rMeals,mehr:rMehr};
+const VIEWS={heute:rHeute,woche:rWoche,training:rTraining,ernaehrung:rMeals,supps:rSuppView,mehr:rMehr};
 function route(){const h=location.hash.slice(1);view=VIEWS[h]?h:'heute';render()}
 function render(){
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
@@ -649,18 +668,23 @@ D|Cola|42|0|0|10.6|0|10.6|0.01|2|1|2|0|0|0|0|0|0|0|0
 D|Hafermilch|46|1|1.5|6.7|0.8|4|0.1|40|8|120|0.2|0.1|0|1.1|0.38|5|0|0.2
 D|Sojamilch|39|3.3|1.8|2.5|0.5|2.5|0.1|120|15|120|0.4|0.3|0|0.75|0.38|10|0|0.2
 D|Bier|43|0.5|0|3.6|0|0|0.01|27|6|4|0|0|0|0|0.02|6|0|0`;
-const MK=[['fib','Ballaststoffe','g',30],['sug','Zucker','g',50,1],['salt','Salz','g',6,1],['K','Kalium','mg',4000],['Mg','Magnesium','mg',350],['Ca','Calcium','mg',1000],['Fe','Eisen','mg',11],['Zn','Zink','mg',14],['vC','Vitamin C','mg',110],['vD','Vitamin D','µg',20],['B12','Vitamin B12','µg',4],['fol','Folat','µg',300],['vA','Vitamin A','µg',850],['vE','Vitamin E','mg',14]];
+const MK=[['fib','Ballaststoffe','g',30],['sug','Zucker','g',50,1],['salt','Salz','g',6,1],['K','Kalium','mg',4000],['Mg','Magnesium','mg',350],['Ca','Calcium','mg',1000],['Fe','Eisen','mg',11],['Zn','Zink','mg',14],['vC','Vitamin C','mg',110],['vD','Vitamin D','µg',20],['B12','Vitamin B12','µg',4],['fol','Folat','µg',300],['vA','Vitamin A','µg',850],['vE','Vitamin E','mg',14],['O3','Omega-3 (EPA+DHA)','mg',250]];
+const O3F={'Lachs':2000,'Hering':1700,'Makrele':1800,'Sardinen (Dose, abgetropft)':1000,'Forelle':900,'Thunfisch (Dose, im Saft)':250,'Kabeljau':200,'Seelachs':450,'Garnelen':300,'Ei (ganz)':50};
 const CAT={G:'Getreide & Beilagen',B:'Brot',F:'Fleisch',W:'Fisch',E:'Eier & Milchprodukte',H:'Hülsenfrüchte & Soja',N:'Nüsse & Samen',O:'Öle & Fette',X:'Obst',V:'Gemüse',S:'Supplements & Snacks',D:'Getränke'};
-const DB=DBRAW.split('\n').map(l=>{const a=l.split('|'),v=a.slice(2).map(Number);return{n:a[1],cat:a[0],k:v[0],p:v[1],f:v[2],c:v[3],mi:Object.fromEntries(MK.map((m,i)=>[m[0],v[4+i]]))}});
+const DB=DBRAW.split('\n').map(l=>{const a=l.split('|'),v=a.slice(2).map(Number);return{n:a[1],cat:a[0],k:v[0],p:v[1],f:v[2],c:v[3],mi:Object.fromEntries(MK.map((m,i)=>[m[0],m[0]==='O3'?(O3F[a[1]]||0):(v[4+i]??0)]))}});
 const ALIAS={'Reis':'Reis (roh)'};
 const dbFood=n=>DB.find(f=>f.n===n)||DB.find(f=>f.n===ALIAS[n]);
 function food(n){return(S.foods?.list||[]).find(f=>f.n===n)||dbFood(n)}
 function microOf(n){const c=(S.foods?.list||[]).find(f=>f.n===n);if(c?.mi)return c.mi;return dbFood(n)?.mi||null}
 const mref=k=>{const m=MK.find(x=>x[0]===k);return num(S.goals?.['m_'+k])??m[3]};
-function microTot(meals){const t={},miss=new Set();MK.forEach(m=>t[m[0]]=0);(meals||[]).forEach(m=>m.items.forEach(it=>{if(!it.n)return;const mi=microOf(it.n),g=num(it.g)||0;if(!mi){if(g)miss.add(it.n);return}MK.forEach(x=>t[x[0]]+=(mi[x[0]]||0)*g/100)}));return{t,miss:[...miss]}}
+const suppOn=()=>S.supps?.incl!==false;
+function suppTot(){const t={};MK.forEach(m=>t[m[0]]=0);(S.supps?.list||[]).forEach(x=>MK.forEach(m=>t[m[0]]+=num(x.mi?.[m[0]])||0));return t}
+function microTot(meals,withSupp){const t={},miss=new Set();MK.forEach(m=>t[m[0]]=0);(meals||[]).forEach(m=>m.items.forEach(it=>{if(!it.n)return;const mi=microOf(it.n),g=num(it.g)||0;if(!mi){if(g)miss.add(it.n);return}MK.forEach(x=>t[x[0]]+=(mi[x[0]]||0)*g/100)}));
+  if(withSupp){const st=suppTot();MK.forEach(m=>t[m[0]]+=st[m[0]])}return{t,miss:[...miss]}}
 function microHtml(){
-  const{t,miss}=microTot(S.meals?.meals);
+  const{t,miss}=microTot(S.meals?.meals,suppOn()),st=suppTot(),hasS=MK.some(m=>st[m[0]]);
   return MK.map(([k,l,u,,mx])=>{const r=mref(k),v=t[k],p=r?v/r*100:0;return `<div class="hb ${mx?(v>r?'over':''):(p>=100?'ok':'')}"><span>${l}</span><div class="t"><b style="width:${Math.min(100,p)}%"></b></div><span class="v">${fmt(v,v<10?1:0)} / ${fmt(r,0)} ${u}</span></div>`}).join('')+
+   `<label class="row" style="margin-top:10px"><input type="checkbox" data-act="suppIncl" ${suppOn()?'checked':''} style="width:22px;min-height:22px"> Supplements einrechnen${hasS?'':' (noch keine Nährstoffe bei deinen Supplements eingetragen)'}</label>`+
    (miss.length?`<p class="note">Ohne Mikro-Daten: ${esc(miss.join(', '))}. Wähle dafür ein Lebensmittel aus der Datenbank, dann werden sie mitgezählt.</p>`:'');
 }
 function macro(it){const f=food(it.n),g=num(it.g)||0;if(!f)return{k:0,p:0,f:0,c:0};return{k:f.k*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}}
@@ -668,23 +692,33 @@ function addM(a,b){return{k:a.k+b.k,p:a.p+b.p,f:a.f+b.f,c:a.c+b.c}}
 const Z={k:0,p:0,f:0,c:0};
 function mealTot(m){return m.items.reduce((a,it)=>addM(a,macro(it)),Z)}
 function dayTot(M){return(M||S.meals?.meals||[]).reduce((a,m)=>addM(a,mealTot(m)),Z)}
-// ---- Kalorien über Carbquellen anpassen ----
-let adj=null,adjFruit=false;
-function isCarb(n,fruit){const f=food(n);if(!f||!f.k)return false;const c=dbFood(n)?.cat;if(!fruit&&(c==='X'||c==='V'))return false;if(c==='V')return false;return f.c*4>=f.k*.5}
-function scalePlan(target,fruit){
-  const M=JSON.parse(JSON.stringify(S.meals.meals));
-  const slots=[];M.forEach((m,i)=>m.items.forEach((it,j)=>{if(isCarb(it.n,fruit))slots.push([i,j])}));
-  if(!slots.length)return{err:'In deinem Mealplan ist keine Carbquelle (z. B. Reis, Haferflocken, Kartoffeln). Füge erst eine hinzu.'};
-  let delta=target-dayTot(M).k;
-  for(let it=0;it<8&&Math.abs(delta)>3;it++){
-    const act=[...new Set(slots.filter(([i,j])=>delta>0||(num(M[i].items[j].g)||0)>0).map(s=>s[0]))];if(!act.length)break;
+// ---- Kalorien / Makros anpassen ----
+let adj=null,adjFruit=false,adjMode='kcal';
+function cls(n,fruit){const f=food(n);if(!f||!f.k)return null;const c=dbFood(n)?.cat;if(c==='V')return null;if(c==='X'&&!fruit)return null;const e={c:f.c*4,p:f.p*4,f:f.f*9};return Object.keys(e).sort((a,b)=>e[b]-e[a])[0]}
+function shift(M,slots,key,delta){
+  for(let it=0;it<10&&Math.abs(delta)>(key==='k'?3:.5);it++){
+    const live=s=>delta>0||(num(M[s[0]].items[s[1]].g)||0)>0,act=[...new Set(slots.filter(live).map(s=>s[0]))];if(!act.length)break;
     const per=delta/act.length;let used=0;
-    act.forEach(i=>{const ss=slots.filter(s=>s[0]===i&&(delta>0||(num(M[i].items[s[1]].g)||0)>0)),w=ss.map(([,j])=>{const x=M[i].items[j];return Math.max(1,(num(x.g)||0)*food(x.n).k/100)}),W=w.reduce((a,b)=>a+b,0);
-      ss.forEach(([,j],x)=>{const itm=M[i].items[j],f=food(itm.n),old=num(itm.g)||0,g=Math.max(0,old+per*w[x]/W/(f.k/100));itm.g=g;used+=(g-old)*f.k/100})});
+    act.forEach(i=>{const ss=slots.filter(s=>s[0]===i&&live(s)),w=ss.map(([,j])=>{const x=M[i].items[j];return Math.max(.1,(num(x.g)||0)*food(x.n)[key]/100)}),W=w.reduce((a,b)=>a+b,0);
+      ss.forEach(([,j],x)=>{const itm=M[i].items[j],v=food(itm.n)[key]/100;if(!v)return;const old=num(itm.g)||0,g=Math.max(0,old+per*w[x]/W/v);itm.g=g;used+=(g-old)*v})});
     delta-=used;
   }
-  slots.forEach(([i,j])=>{const x=M[i].items[j];x.g=String(Math.round((num(x.g)||0)/5)*5)});
-  return{M,target,fruit};
+}
+const rnd=g=>{g=num(g)||0;return String(g<30?Math.round(g):Math.round(g/5)*5)};
+const MN={c:'Kohlenhydrate',p:'Eiweiß',f:'Fett'};
+function scalePlan(o){
+  const M=JSON.parse(JSON.stringify(S.meals.meals)),sl={c:[],p:[],f:[]};
+  M.forEach((m,i)=>m.items.forEach((it,j)=>{const c=cls(it.n,o.fruit);if(c)sl[c].push([i,j])}));
+  if(o.mode==='kcal'){
+    if(!sl.c.length)return{...o,err:'In deinem Mealplan ist keine Carbquelle (z. B. Reis, Haferflocken, Kartoffeln). Füge erst eine hinzu.'};
+    shift(M,sl.c,'k',o.target-dayTot(M).k);sl.c.forEach(([i,j])=>M[i].items[j].g=rnd(M[i].items[j].g));
+  }else{
+    const miss=['c','p','f'].filter(k=>!sl[k].length);
+    if(miss.length)return{...o,err:'Für '+miss.map(k=>MN[k]).join(' und ')+' gibt es keine passende Quelle im Plan. Füge z. B. '+miss.map(k=>({c:'Reis',p:'Hähnchenbrust',f:'Olivenöl'})[k]).join(' / ')+' hinzu.'};
+    for(let r=0;r<15;r++)for(const k of['p','f','c'])shift(M,sl[k],k,o.tg[k]-dayTot(M)[k]);
+    [...sl.c,...sl.p,...sl.f].forEach(([i,j])=>M[i].items[j].g=rnd(M[i].items[j].g));
+  }
+  return{...o,M};
 }
 function lastWeight(){const d=allDates().reverse().find(d=>num(day(d).gewicht)!=null);return d?num(day(d).gewicht):null}
 function adjHtml(){
@@ -705,28 +739,31 @@ function adjHtml(){
       <tr><td>Eiweiß</td>${d(t.p,n.p,'g')}<td>${pc(n.p*4)}</td><td>${pk(n.p)}</td></tr>
       <tr><td>Fett</td>${d(t.f,n.f,'g')}<td>${pc(n.f*9)}</td><td>${pk(n.f)}</td></tr>
      </tbody></table></div>
-     <p class="note">${Math.abs(n.k-t.k)>1?`Von den ${n.k-t.k>0?'zusätzlichen':'eingesparten'} ${fmt(Math.abs(n.k-t.k),0)} kcal entfallen ${fmt(Math.abs(n.c-t.c)*4/Math.abs(n.k-t.k)*100,0)} % auf Kohlenhydrate. Fett ändert sich um ${fmt(n.f-t.f,1)} g, Eiweiß um ${fmt(n.p-t.p,1)} g, weil auch Carbquellen etwas davon enthalten.`:''}
+     <p class="note">${adj.mode==='kcal'&&Math.abs(n.k-t.k)>1?`Von den ${n.k-t.k>0?'zusätzlichen':'eingesparten'} ${fmt(Math.abs(n.k-t.k),0)} kcal entfallen ${fmt(Math.abs(n.c-t.c)*4/Math.abs(n.k-t.k)*100,0)} % auf Kohlenhydrate. Fett ändert sich um ${fmt(n.f-t.f,1)} g, Eiweiß um ${fmt(n.p-t.p,1)} g, weil auch Carbquellen etwas davon enthalten.`:''}
      ${kg?` Basis für „pro kg“: ${fmt(kg,1)} kg (letzte Wiegung).`:''}</p>
      ${fatPct&&fatPct<20?`<p class="warn">Fett liegt dann unter 20 % der Kalorien. Achte darauf, dass das auf Dauer nicht zu niedrig wird.</p>`:''}
      ${kg&&n.p/kg<1.6?`<p class="warn">Eiweiß liegt unter 1,6 g pro kg Körpergewicht.</p>`:''}
      <label class="row" style="margin:10px 0"><input type="checkbox" id="adjG" checked style="width:22px;min-height:22px"> Ziele (Kalorien, Eiweiß, Fett, KH) auf die neuen Werte setzen</label>
      <div class="row"><button class="btn pri" data-act="adjApply">Übernehmen</button><button class="btn" data-act="adjCancel">Verwerfen</button></div>`;
   }
-  return `<section class="card"><h2>Kalorien anpassen</h2><p class="note">Gib neue Zielkalorien ein. Die Differenz wird gleichmäßig auf deine Mahlzeiten verteilt und dort über die Carbquellen (Reis, Haferflocken, Brot, Kartoffeln …) ausgeglichen. Eiweiß- und Fettquellen bleiben gleich. Mengen werden auf 5 g gerundet.</p>
-   <div class="row" style="align-items:flex-end"><div style="width:180px"><label class="f" for="adjK">Zielkalorien</label><div class="unit"><input id="adjK" inputmode="numeric" value="${esc(adj?.target??G.kcal)}"><span>kcal</span></div></div>
+  const inp=(id,l,v,u)=>`<div style="width:150px"><label class="f" for="${id}">${l}</label><div class="unit"><input id="${id}" inputmode="numeric" value="${esc(v)}"><span>${u}</span></div></div>`;
+  return `<section class="card"><h2>Plan anpassen</h2>
+   <div class="seg" role="group"><button class="${adjMode==='kcal'?'on':''}" data-act="adjMode" data-m="kcal">Nach Kalorien</button><button class="${adjMode==='macro'?'on':''}" data-act="adjMode" data-m="macro">Nach Makros</button></div>
+   <p class="note">${adjMode==='kcal'?'Gib neue Zielkalorien ein. Die Differenz wird gleichmäßig auf deine Mahlzeiten verteilt und dort über die Carbquellen (Reis, Haferflocken, Brot, Kartoffeln …) ausgeglichen. Eiweiß- und Fettquellen bleiben gleich.':'Gib Kohlenhydrate, Eiweiß und Fett selbst vor. Jeder Wert wird über seine Quellen angepasst (KH über Reis, Haferflocken usw., Eiweiß über Fleisch, Whey usw., Fett über Öl, Nussmus usw.), gleichmäßig über die Mahlzeiten verteilt. Gemüse bleibt gleich.'} Mengen werden gerundet.</p>
+   <div class="row" style="align-items:flex-end">${adjMode==='kcal'?inp('adjK','Zielkalorien',adj?.target??G.kcal,'kcal'):inp('adjC','Kohlenhydrate',adj?.tg?.c??G.kh,'g')+inp('adjP','Eiweiß',adj?.tg?.p??G.protein,'g')+inp('adjFa','Fett',adj?.tg?.f??G.fett,'g')}
    <label class="row" style="min-height:44px"><input type="checkbox" id="adjF" ${adjFruit?'checked':''} style="width:22px;min-height:22px"> Obst auch anpassen</label>
    <button class="btn pri" data-act="adjCalc">Berechnen</button></div>
-   <p class="note" style="margin-top:8px">Aktuell im Plan: <b>${fmt(t.k,0)} kcal</b> · Ziel: ${fmt(G.kcal,0)} kcal</p>${out}</section>`;
+   <p class="note" style="margin-top:8px">Aktuell im Plan: <b>${fmt(t.k,0)} kcal</b> · ${fmt(t.c,0)} g KH · ${fmt(t.p,0)} g Eiweiß · ${fmt(t.f,0)} g Fett${adjMode==='macro'?'':` · Ziel: ${fmt(G.kcal,0)} kcal`}</p>${out}</section>`;
 }
 function totHtml(){
   const t=dayTot(),G=goals();
-  return `<div class="kpis">${progBar('Kalorien',t.k,G.kcal,'kcal')}${progBar('Eiweiß',t.p,G.protein,'g')}${progBar('Fette',t.f,G.fett,'g')}${progBar('Kohlenhydrate',t.c,G.kh,'g')}</div>`;
+  return `<div class="kpis">${progBar('Kalorien',t.k,G.kcal,'kcal')}${progBar('Eiweiß',t.p,G.protein,'g')}${progBar('Fette',t.f,G.fett,'g')}${progBar('Kohlenhydrate',t.c,G.kh,'g')}</div><p class="note" style="margin-top:-6px">Ziele änderst du unter „Plan anpassen“ oder unter <a href="#mehr" style="color:inherit">Mehr</a>.</p>`;
 }
 function rMeals(){
   if(!S.meals)return `<div class="card empty"><h2>Noch kein Mealplan</h2><p>Übernimm deine Mahlzeiten und Lebensmittel aus dem Sheet oder starte leer.</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="tplMeals">Mealplan aus Sheet übernehmen</button><button class="btn" data-act="newMeals">Leer starten</button></div></div>`;
   const fl=S.foods?.list||[];
   return `<h1 style="margin-bottom:16px">Mealplan</h1><div id="mtot">${totHtml()}</div><div id="adj">${adjHtml()}</div>
-  ${S.meals.meals.map((m,i)=>`<section class="card"><div class="dayhead"><input aria-label="Name der Mahlzeit" data-mn="${i}" value="${esc(m.name)}"><button class="btn sm ghost" data-act="delMeal" data-i="${i}" style="margin-inline-start:auto">Löschen</button></div>
+  ${S.meals.meals.map((m,i)=>`<section class="card"><div class="dayhead"><input aria-label="Name der Mahlzeit" data-mn="${i}" value="${esc(m.name)}"><div class="mbtn"><button class="btn sm" data-act="mUp" data-i="${i}" aria-label="Nach oben" ${i?'':'disabled'}>↑</button><button class="btn sm" data-act="mDown" data-i="${i}" aria-label="Nach unten" ${i<S.meals.meals.length-1?'':'disabled'}>↓</button><button class="btn sm" data-act="mCopy" data-i="${i}">Kopieren</button><button class="btn sm ghost" data-act="delMeal" data-i="${i}">Löschen</button></div></div>
    <div class="scroll"><table><thead><tr><th>Lebensmittel</th><th>Menge (g)</th><th>kcal</th><th>Eiweiß</th><th>Fett</th><th>KH</th><th></th></tr></thead><tbody>
    ${m.items.map((it,j)=>{const x=macro(it);return `<tr><td style="min-width:190px"><button class="pick ${it.n?'':'e'}" data-pick="${i}.${j}">${it.n?esc(it.n):'Lebensmittel wählen'}</button></td>
     <td style="width:110px"><input inputmode="decimal" data-mi="${i}.${j}.g" value="${esc(it.g)}"></td>
@@ -735,13 +772,12 @@ function rMeals(){
    <div class="row" style="margin-top:10px"><button class="btn sm" data-act="addItem" data-i="${i}">+ Lebensmittel</button></div>
    <div class="fld" style="margin-top:12px"><label class="f">Alternativen</label><textarea data-ma="${i}">${esc(m.alt)}</textarea></div></section>`).join('')}
   <button class="btn pri" data-act="addMeal">+ Mahlzeit</button>
-  <section class="card" style="margin-top:20px"><h2>Mikronährstoffe pro Tag</h2><p class="note">Summe aus deinem Mealplan, ohne Supplements, verglichen mit den Referenzwerten (anpassbar unter „Mehr“). Bei Zucker und Salz ist der Wert eine Obergrenze. Die Nährwerte sind Durchschnittswerte, echte Produkte weichen ab.</p><div id="micro">${microHtml()}</div></section>
+  <section class="card" style="margin-top:20px"><h2>Mikronährstoffe pro Tag</h2><p class="note">Summe aus deinem Mealplan und deinen Supplements, verglichen mit den Referenzwerten (anpassbar unter „Mehr“). Bei Zucker und Salz ist der Wert eine Obergrenze. Die Nährwerte sind Durchschnittswerte, echte Produkte weichen ab.</p><div id="micro">${microHtml()}</div></section>
   <section class="card"><h2>Lebensmittel-Datenbank</h2><p class="note">${DB.length} Lebensmittel mit Makro- und Mikronährstoffen pro 100 g.</p><button class="btn pri" data-act="browse">Datenbank durchsuchen</button></section>
   <section class="card"><h2>Eigene Lebensmittel</h2><p class="note">Für Produkte, die nicht in der Datenbank sind, oder wenn du die Werte von deiner Packung nehmen willst. Werte pro 100 g. Eigene Einträge haben Vorrang vor der Datenbank.</p>
    <div class="scroll"><table><thead><tr><th>Name</th><th>kcal</th><th>Eiweiß</th><th>Fett</th><th>KH</th><th></th></tr></thead><tbody>
    ${fl.map((f,j)=>`<tr><td style="min-width:160px"><input data-fd="${j}.n" value="${esc(f.n)}"></td>${['k','p','f','c'].map(c=>`<td style="min-width:80px"><input inputmode="decimal" data-fd="${j}.${c}" value="${esc(f[c])}"></td>`).join('')}<td><button class="del" data-act="delFood" data-j="${j}" aria-label="Löschen">×</button></td></tr>`).join('')}
-   </tbody></table></div><div class="row" style="margin-top:10px"><button class="btn sm" data-act="addFood">+ Lebensmittel</button></div></section>
-  ${rSupps()}`;
+   </tbody></table></div><div class="row" style="margin-top:10px"><button class="btn sm" data-act="addFood">+ Lebensmittel</button></div></section>`;
 }
 function mtRow(m){const t=mealTot(m),g=m.items.reduce((a,it)=>a+(num(it.g)||0),0);return `<td>Insgesamt</td><td>${fmt(g,0)} g</td><td>${fmt(t.k,0)} kcal</td><td>${fmt(t.p,1)} g</td><td>${fmt(t.f,1)} g</td><td>${fmt(t.c,1)} g</td><td></td>`}
 function refreshMeals(i){
@@ -752,13 +788,37 @@ function refreshMeals(i){
 }
 
 // ---------- Supplements ----------
-function rSupps(){
-  const L=S.supps?.list;
-  return `<section class="card" id="supps"><h2>Supplementplan</h2>
-  ${!L?`<div class="row"><button class="btn pri" data-act="tplSupps">Aus Sheet übernehmen (Omega 3, Vitamin D3)</button><button class="btn" data-act="newSupps">Leer starten</button></div>`:
-  `<div class="scroll"><table><thead><tr><th>Supplement</th><th>Dosierung</th><th>Einnahme</th><th></th></tr></thead><tbody>
-  ${L.map((s,j)=>`<tr><td style="min-width:150px"><input data-sp="${j}.n" value="${esc(s.n)}"></td><td style="min-width:110px"><input data-sp="${j}.d" value="${esc(s.d)}"></td><td style="min-width:150px"><input data-sp="${j}.t" value="${esc(s.t)}" placeholder="z. B. morgens zum Essen"></td><td><button class="del" data-act="delSupp" data-j="${j}" aria-label="Löschen">×</button></td></tr>`).join('')}
-  </tbody></table></div><div class="row" style="margin-top:10px"><button class="btn sm" data-act="addSupp">+ Supplement</button></div>`}</section>`;
+let suppOpen=-1;
+const NUTK=MK.filter(m=>m[0]!=='fib'&&m[0]!=='sug');
+function nutSum(mi){return NUTK.filter(m=>num(mi?.[m[0]])).map(m=>`${m[1]} ${fmt(num(mi[m[0]]),2)} ${m[2]}`).join(', ')}
+function suppCard(x,j){
+  const sum=nutSum(x.mi);
+  return `<div class="lex"><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))">
+   <div class="fld"><label class="f" for="sp${j}">Supplement / Produkt</label><input id="sp${j}" data-sp="${j}.n" value="${esc(x.n)}" placeholder="z. B. GIGAS Vitamin D3"></div>
+   <div class="fld"><label class="f" for="sd${j}">Dosierung pro Tag</label><input id="sd${j}" data-sp="${j}.d" value="${esc(x.d)}" placeholder="z. B. 1 Kapsel"></div>
+   <div class="fld"><label class="f" for="st${j}">Einnahme</label><input id="st${j}" data-sp="${j}.t" value="${esc(x.t)}" placeholder="z. B. morgens zum Essen"></div></div>
+   <p class="note" data-ss="${j}" style="margin:0 0 8px">${sum?esc(sum):'Noch keine Nährstoffe eingetragen.'}${x.x?' · '+esc(x.x):''}</p>
+   <div class="row"><button class="btn sm" data-act="suppNut" data-j="${j}">${suppOpen===j?'Nährstoffe schließen':'Nährstoffe bearbeiten'}</button><button class="btn sm ghost" data-act="delSupp" data-j="${j}">Löschen</button></div>
+   <div class="two nut" style="margin-top:12px" ${suppOpen===j?'':'hidden'}><p class="note" style="grid-column:1/-1;margin:0">Werte pro Tagesdosis, wie auf dem Etikett.</p>${NUTK.map(([k,l,u])=>`<div class="fld"><label class="f" for="sm${j}${k}">${l}</label><div class="unit"><input id="sm${j}${k}" inputmode="decimal" data-sm="${j}.${k}" value="${esc(x.mi?.[k]??'')}"><span>${u}</span></div></div>`).join('')}
+   <div class="fld" style="grid-column:1/-1"><label class="f" for="sx${j}">Weitere Inhaltsstoffe</label><input id="sx${j}" data-sp="${j}.x" value="${esc(x.x)}" placeholder="z. B. Vitamin K2 100 µg, Selen 55 µg"></div></div></div>`;
+}
+function suppMicroHtml(){
+  const t=suppTot(),ks=MK.filter(m=>t[m[0]]);
+  if(!ks.length)return '<p class="note">Trag bei deinen Supplements die Nährstoffe pro Tagesdosis ein, dann siehst du hier die Summe.</p>';
+  const warn=Object.entries(UL).filter(([k,[v]])=>t[k]>v).map(([k,[v,l]])=>`${l}: ${fmt(t[k],1)} statt höchstens ${fmt(v,0)} ${MK.find(m=>m[0]===k)[2]}`);
+  return ks.map(([k,l,u])=>{const r=mref(k),p=r?t[k]/r*100:0;return `<div class="hb ${p>=100?'ok':''}"><span>${l}</span><div class="t"><b style="width:${Math.min(100,p)}%"></b></div><span class="v">${fmt(t[k],1)} ${u}</span></div>`}).join('')+
+   (warn.length?`<p class="warn">Über der von der EFSA genannten tolerierbaren Tageshöchstmenge (nur Supplements): ${esc(warn.join('; '))}. Das kann z. B. bei einem festgestellten Mangel ärztlich so gewollt sein. Sonst lohnt sich ein Blick auf die Dosierung.</p>`:'')+
+   '<p class="note">Diese Werte werden im Mealplan bei den Mikronährstoffen mitgezählt (abschaltbar).</p>';
+}
+function rSuppView(){
+  const L=S.supps?.list||[];
+  return `<h1 style="margin-bottom:16px">Supplements</h1>
+  <section class="card"><h2>Dein Supplementplan</h2>
+   ${!S.supps?`<div class="row" style="margin-bottom:12px"><button class="btn" data-act="tplSupps">Aus Sheet übernehmen (Omega 3, Vitamin D3)</button></div>`:''}
+   ${L.map(suppCard).join('')||'<p class="note">Noch keine Supplements eingetragen.</p>'}
+   <div class="row" style="margin-top:14px"><button class="btn pri" data-act="suppCat">+ Aus Katalog</button><button class="btn" data-act="addSupp">+ Eigenes Produkt</button></div>
+   <p class="note">Für ein bestimmtes Produkt, z. B. von GIGAS Nutrition oder Vitamin Versand 24: „+ Eigenes Produkt“ und die Werte pro Tagesdosis vom Etikett eintragen.</p></section>
+  <section class="card"><h2>Nährstoffe aus Supplements pro Tag</h2><div id="smicro">${suppMicroHtml()}</div></section>`;
 }
 
 // ---------- Mehr ----------
@@ -776,20 +836,27 @@ function rMehr(){
 }
 
 // ---------- Lebensmittel-Auswahl ----------
-let pkT=null,pkCat='',pkOpen=-1;
+let pkT=null,pkCat='',pkOpen=-1,pkMode='food';
 function pkList(){
+  if(pkMode==='supp'){const q=$('#pkq').value.trim().toLowerCase();return SUPCAT.filter(f=>(!pkCat||f.cat===pkCat)&&(!q||f.n.toLowerCase().includes(q)||f.cat.toLowerCase().includes(q)))}
   const own=(S.foods?.list||[]).filter(f=>f.n).map(f=>({...f,cat:'own',mi:f.mi||dbFood(f.n)?.mi}));
   const q=$('#pkq').value.trim().toLowerCase();
   return[...own,...DB].filter(f=>(!pkCat||f.cat===pkCat)&&(!q||f.n.toLowerCase().includes(q)||(CAT[f.cat]||'').toLowerCase().includes(q)));
 }
 function pkRender(){
+  if(pkMode==='supp'){
+    $('#pkc').innerHTML=['',...new Set(SUPCAT.map(x=>x.cat))].map(k=>`<button class="chip btn ${pkCat===k?'on':''}" data-pc="${esc(k)}">${k?esc(k):'Alle'}</button>`).join('');
+    $('#pkh').textContent='Standardprodukte mit der Dosis im Namen. Tippe eins an, um es hinzuzufügen. Den Namen und die Werte kannst du danach an dein Produkt anpassen.';
+    $('#pkl').innerHTML=pkList().map((f,x)=>`<div class="pki"><button class="pkn" data-pn="${x}"><b>${esc(f.n)}</b><span>${esc(f.d)}${nutSum(f.mi)?' · '+esc(nutSum(f.mi)):''}${f.x?' · '+esc(f.x):''}</span></button></div>`).join('');
+    return;
+  }
   $('#pkc').innerHTML=[['','Alle'],['own','Eigene'],...Object.entries(CAT)].map(([k,l])=>`<button class="chip btn ${pkCat===k?'on':''}" data-pc="${k}">${l}</button>`).join('');
   $('#pkh').textContent=pkT?'Tippe ein Lebensmittel an, um es zu wählen. Werte pro 100 g.':'Werte pro 100 g. Tippe ein Lebensmittel an für die Mikronährstoffe.';
   const L=pkList();
   $('#pkl').innerHTML=L.length?L.map((f,x)=>`<div class="pki"><div class="pkr"><button class="pkn" data-pn="${x}"><b>${esc(f.n)}${f.cat==='own'?' · eigene':''}</b><span>${fmt(f.k,0)} kcal · ${fmt(f.p,1)} g E · ${fmt(f.f,1)} g F · ${fmt(f.c,1)} g KH</span></button>${pkT?`<button class="btn sm ghost" data-pi="${x}" aria-label="Mikronährstoffe">Mikros</button>`:''}</div>
    <div class="pkd" ${pkOpen===x?'':'hidden'}>${f.mi?MK.map(([k,l,u])=>`<span>${l}: <b>${fmt(f.mi[k],f.mi[k]<10?2:0)} ${u}</b></span>`).join(''):'<span>Keine Mikro-Daten</span>'}</div></div>`).join(''):'<p class="note">Nichts gefunden. Lege es unter „Eigene Lebensmittel“ an.</p>';
 }
-function openPicker(t){pkT=t;pkOpen=-1;$('#pkq').value='';$('#pk').hidden=false;pkRender();setTimeout(()=>$('#pkq').focus(),50)}
+function openPicker(t,mode){pkT=t;pkMode=mode||'food';pkCat='';pkOpen=-1;$('#pk').setAttribute('aria-label',pkMode==='supp'?'Supplement wählen':'Lebensmittel wählen');$('#pkq').placeholder=pkMode==='supp'?'Supplement suchen…':'Lebensmittel suchen…';$('#pkq').value='';$('#pk').hidden=false;pkRender();setTimeout(()=>$('#pkq').focus(),50)}
 function closePicker(){$('#pk').hidden=true}
 $('#pkq').addEventListener('input',()=>{pkOpen=-1;pkRender()});
 $('#pkx').addEventListener('click',closePicker);
@@ -798,6 +865,7 @@ $('#pk').addEventListener('click',e=>{
   const c=e.target.closest('[data-pc]');if(c){pkCat=c.dataset.pc;pkOpen=-1;pkRender();return}
   const i=e.target.closest('[data-pi]');if(i){const x=+i.dataset.pi;pkOpen=pkOpen===x?-1:x;pkRender();return}
   const n=e.target.closest('[data-pn]');if(!n)return;const x=+n.dataset.pn,f=pkList()[x];
+  if(pkMode==='supp'){S.supps={...(S.supps||{}),list:[...(S.supps?.list||[]),{n:f.n,d:f.d,t:'',mi:{...f.mi},x:f.x}]};save('supps');closePicker();suppOpen=-1;render();toast('Hinzugefügt');return}
   if(!pkT){pkOpen=pkOpen===x?-1:x;pkRender();return}
   const[a,b]=pkT.split('.');S.meals.meals[a].items[b].n=f.n;save('meals');closePicker();adj=null;render();
 });
@@ -820,7 +888,9 @@ V.addEventListener('input',e=>{
   if(ds.fd){const[j,f]=ds.fd.split('.'),fo=S.foods.list[j];
     if(f==='n'){const old=fo.n;S.meals.meals.forEach(m=>m.items.forEach(it=>{if(it.n===old)it.n=t.value}));fo.n=t.value;save('meals')}else fo[f]=num(t.value)??0;
     save('foods');S.meals.meals.forEach((_,i)=>refreshMeals(i));return}
-  if(ds.sp){const[j,f]=ds.sp.split('.');S.supps.list[j][f]=t.value;save('supps');return}
+  if(ds.sp){const[j,f]=ds.sp.split('.');S.supps.list[j][f]=t.value;save('supps');if(f==='x'){const e=document.querySelector(`[data-ss="${j}"]`);if(e){const x=S.supps.list[j],sm=nutSum(x.mi);e.textContent=(sm||'Noch keine Nährstoffe eingetragen.')+(x.x?' · '+x.x:'')}}return}
+  if(ds.sm){const[j,k]=ds.sm.split('.'),x=S.supps.list[j],v=num(t.value),mi={...(x.mi||{})};if(v==null)delete mi[k];else mi[k]=v;x.mi=mi;save('supps');
+    const e=document.querySelector(`[data-ss="${j}"]`);if(e){const sm=nutSum(mi);e.textContent=(sm||'Noch keine Nährstoffe eingetragen.')+(x.x?' · '+x.x:'')}$('#smicro').innerHTML=suppMicroHtml();return}
   if(ds.g){const v=num(t.value),g={...(S.goals||{})};if(v==null)delete g[ds.g];else g[ds.g]=v;S.goals=g;save('goals');return}
 });
 V.addEventListener('change',e=>{if(e.target.id==='pick'&&e.target.value){cur=e.target.value;render()}
@@ -840,7 +910,17 @@ V.addEventListener('click',e=>{
   const a=b.dataset.act,i=+b.dataset.i,j=+b.dataset.j;
   const P=S.plan,M=S.meals;
   const acts={
-   adjCalc(){const k=num($('#adjK').value);adjFruit=$('#adjF').checked;if(!k||k<800){toast('Bitte gültige Kalorien eingeben');return 'keep'}adj=scalePlan(k,adjFruit);$('#adj').innerHTML=adjHtml();return 'keep'},
+   adjCalc(){adjFruit=$('#adjF').checked;
+     if(adjMode==='kcal'){const k=num($('#adjK').value);if(!k||k<800){toast('Bitte gültige Kalorien eingeben');return 'keep'}adj=scalePlan({mode:'kcal',target:k,fruit:adjFruit})}
+     else{const tg={c:num($('#adjC').value),p:num($('#adjP').value),f:num($('#adjFa').value)};if([tg.c,tg.p,tg.f].some(v=>v==null||v<0)){toast('Bitte alle drei Werte eingeben');return 'keep'}adj=scalePlan({mode:'macro',tg,fruit:adjFruit})}
+     $('#adj').innerHTML=adjHtml();return 'keep'},
+   adjMode(){adjMode=b.dataset.m;adj=null;$('#adj').innerHTML=adjHtml();return 'keep'},
+   suppIncl(){S.supps={...(S.supps||{list:[]}),incl:b.checked};save('supps');$('#micro').innerHTML=microHtml();return 'keep'},
+   mUp(){if(i>0){[M.meals[i-1],M.meals[i]]=[M.meals[i],M.meals[i-1]];save('meals')}},
+   mDown(){if(i<M.meals.length-1){[M.meals[i+1],M.meals[i]]=[M.meals[i],M.meals[i+1]];save('meals')}},
+   mCopy(){const c=JSON.parse(JSON.stringify(M.meals[i]));c.name=c.name+' (Kopie)';M.meals.splice(i+1,0,c);save('meals')},
+   suppCat(){openPicker(null,'supp');return 'keep'},
+   suppNut(){suppOpen=suppOpen===j?-1:j},
    adjCancel(){adj=null;$('#adj').innerHTML=adjHtml();return 'keep'},
    adjApply(){if(!adj?.M)return 'keep';const upd=$('#adjG')?.checked;S.meals={...S.meals,meals:adj.M};save('meals');if(upd){const n=dayTot();S.goals={...(S.goals||{}),kcal:Math.round(n.k),protein:Math.round(n.p),fett:Math.round(n.f),kh:Math.round(n.c)};save('goals')}adj=null;toast('Mealplan angepasst')},
    browse(){openPicker(null);return 'keep'},
@@ -865,9 +945,9 @@ V.addEventListener('click',e=>{
    addFood(){S.foods.list.push({n:'Neues Lebensmittel '+(S.foods.list.length+1),k:0,p:0,f:0,c:0});save('foods')},
    delFood(){S.foods.list.splice(j,1);save('foods')},
    tplSupps(){S.supps=JSON.parse(JSON.stringify(TPL_SUPPS));save('supps')},
-   newSupps(){S.supps={list:[{n:'',d:'',t:''}]};save('supps')},
-   addSupp(){S.supps.list.push({n:'',d:'',t:''});save('supps')},
-   delSupp(){S.supps.list.splice(j,1);save('supps')},
+   newSupps(){S.supps={list:[{n:'',d:'',t:'',mi:{}}]};save('supps')},
+   addSupp(){S.supps={...(S.supps||{}),list:[...(S.supps?.list||[]),{n:'',d:'',t:'',mi:{}}]};suppOpen=S.supps.list.length-1;save('supps')},
+   delSupp(){S.supps.list.splice(j,1);suppOpen=-1;save('supps')},
    copy(){copyText(JSON.stringify(S));return 'keep'},
    copyCsv(){const ks=Object.keys(FIELD);copyText(['Datum;'+ks.join(';'),...allDates().map(d=>d+';'+ks.map(k=>String(day(d)[k]??'').replace(/[;\n]/g,' ')).join(';'))].join('\n'));return 'keep'},
    import(){
@@ -885,7 +965,12 @@ window.addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{if(view==='woche')drawChart()});ro.observe(document.body);
 
 // ---------- boot ----------
-function done(){$('#load').hidden=true;route()}
+function migrate(fresh){
+  if(!fresh)return;
+  if(S.meals&&!S.meals.m4){const ms=S.meals.meals;if(ms.length===3&&!ms.some(m=>m.name==='Mahlzeit 4'))ms.push({...JSON.parse(JSON.stringify(ms[2])),name:'Mahlzeit 4'});S.meals.m4=1;save('meals')}
+  if(S.supps?.list&&!S.supps.v2){S.supps.list.forEach(x=>{if(!x.mi||!Object.keys(x.mi).length){const m=/D3/i.test(x.n)&&/(\d[\d.]*)\s*(ui|ie|iu)/i.exec(x.d||'');if(m)x.mi={vD:Math.round(num(m[1].replace('.',''))/40*10)/10}}});S.supps.v2=1;save('supps')}
+}
+function done(fresh=true){migrate(fresh);$('#load').hidden=true;route()}
 async function boot(){
   let settled=false;
   const fallback=setTimeout(()=>{if(settled)return;settled=true;mode='local';loadLocal();setStatus('err','Nur auf diesem Gerät');done()},12000);
@@ -903,7 +988,7 @@ async function boot(){
       loadLocal();
       Object.keys(S.days).forEach(k=>flush('day-'+k));['plan','foods','meals','supps','goals'].forEach(k=>{if(S[k])flush(k)});
     }
-    setStatus('ok','Synchronisiert');done();
+    setStatus('ok','Synchronisiert');done(!snap.metadata?.fromCache);
     try{col.onSnapshot(q=>{
       if(q.metadata?.fromCache)return;let ch=false;
       q.docs.forEach(s=>{const v=s.data(),k=v._k||s.id;if(pend[k]||tmr[k]&&getVal(k)&&JSON.stringify(getVal(k))!==JSON.stringify((({_k,...r})=>r)(v)))return;
