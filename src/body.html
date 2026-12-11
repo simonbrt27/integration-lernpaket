@@ -1,0 +1,1179 @@
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Mathe-LK · Q13 · HÜ am Mittwoch, 16.12.2026</p>
+    <h1>Integration durch Substitution &amp; partielle Integration</h1>
+    <p class="sub">Theorie zu beiden Verfahren, Lernplan, Übungen, gemischte Aufgaben und eine Probe-HÜ. Alle Lösungen sind mit SymPy geprüft.</p>
+    <p class="countdown" id="countdown"></p>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Inhalt">
+  <div class="wrap navrow">
+    <a href="#substitution">Substitution</a>
+    <a href="#theorie">Partielle</a>
+    <a href="#werkzeuge">Werkzeuge</a>
+    <a href="#plan">Lernplan</a>
+    <a href="#uebsub">Üb. Substitution</a>
+    <a href="#aufgaben">Üb. Partiell</a>
+    <a href="#gemischt">Gemischt</a>
+    <a href="#probe">Probe-HÜ</a>
+    <a href="#fehler">Fehler</a>
+    <a href="#spick">Spickzettel</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<p class="nojs" id="nojs">Hinweis: Die Formeln und das Aufklappen der Lösungen funktionieren immer. Die <b>interaktiven Werkzeuge</b>, der Timer und das Abhaken im Lernplan brauchen JavaScript. Falls sie nicht reagieren (z.&nbsp;B. in der Vorschau der Dateien-App), die Datei in einem Browser öffnen.</p>
+
+<!-- ===================================================== SUBSTITUTION THEORIE -->
+<section id="substitution">
+<h2><span class="num">1</span> Theorie: Integration durch Substitution</h2>
+
+<h3>1.1 Herleitung aus der Kettenregel</h3>
+<p>Ist \(F\) eine Stammfunktion von \(f\), so gilt nach der Kettenregel:</p>
+\[ \Big(F\big(g(x)\big)\Big)' = f\big(g(x)\big)\cdot g'(x) \]
+<p>Also ist \(F(g(x))\) eine Stammfunktion von \(f(g(x))\cdot g'(x)\). Wenn im Integranden eine <b>verkettete Funktion</b> steht und als Faktor ihre <b>innere Ableitung</b>, kann man sofort integrieren. Die Substitution ist also die „rückwärts gelesene Kettenregel“.</p>
+
+<div class="formula">
+  <div class="flabel">Substitution (unbestimmt), mit \(t = g(x)\)</div>
+  \[ \int f\big(g(x)\big)\cdot g'(x)\,dx \;=\; \int f(t)\,dt \;=\; F(t) + C \;=\; F\big(g(x)\big) + C \]
+  <div class="flabel">Substitution (bestimmt): Grenzen mit umrechnen</div>
+  \[ \int_a^b f\big(g(x)\big)\cdot g'(x)\,dx \;=\; \int_{g(a)}^{g(b)} f(t)\,dt \]
+</div>
+
+<h3>1.2 Verfahren in Schritten</h3>
+<ol class="steps">
+  <li><b>Substitution wählen:</b> \(t = g(x)\), meist die <b>innere Funktion</b> (das, was „in der Klammer“, im Exponenten, unter der Wurzel oder im Nenner steht).</li>
+  <li><b>Ableiten:</b> \(\dfrac{dt}{dx} = g'(x)\), also \(dx = \dfrac{dt}{g'(x)}\).</li>
+  <li><b>Ersetzen:</b> \(g(x)\) durch \(t\) und \(dx\) durch \(\frac{dt}{g'(x)}\). Danach muss sich <b>jedes \(x\) wegkürzen</b>. Bleibt ein \(x\) stehen, war die Wahl ungeeignet.</li>
+  <li><b>Nach \(t\) integrieren.</b></li>
+  <li><b>Rücksubstituieren</b> (\(t\) durch \(g(x)\) ersetzen) und \(+C\) schreiben. Beim bestimmten Integral stattdessen die <b>Grenzen umrechnen</b>: \(t_1 = g(a),\ t_2 = g(b)\). Dann ist keine Rücksubstitution nötig.</li>
+</ol>
+
+<div class="example">
+<h4>Beispiel S1: \(\displaystyle\int x^2\cdot\big(x^3+2\big)^4\,dx\)</h4>
+<p>Innere Funktion: \(t = x^3+2\). \(\dfrac{dt}{dx} = 3x^2 \Rightarrow dx = \dfrac{dt}{3x^2}\)</p>
+\[\begin{aligned}
+\int x^2\big(x^3+2\big)^4dx &= \int x^2\cdot t^4\cdot\frac{dt}{3x^2} = \frac13\int t^4\,dt\\
+&= \frac13\cdot\frac{t^5}{5} + C = \frac{1}{15}\big(x^3+2\big)^5 + C
+\end{aligned}\]
+<p><b>Probe:</b> \(\Big(\tfrac1{15}(x^3+2)^5\Big)' = \tfrac{1}{15}\cdot5(x^3+2)^4\cdot3x^2 = x^2(x^3+2)^4\) ✓</p>
+</div>
+
+<div class="example">
+<h4>Beispiel S2 (bestimmt): \(\displaystyle\int_0^1 x\cdot\big(1-x^2\big)^3\,dx\)</h4>
+<p>\(t = 1-x^2,\ \dfrac{dt}{dx} = -2x \Rightarrow dx = -\dfrac{dt}{2x}\). <b>Grenzen:</b> \(x = 0 \Rightarrow t = 1\), \(x = 1 \Rightarrow t = 0\).</p>
+\[\begin{aligned}
+\int_0^1 x\big(1-x^2\big)^3dx &= \int_1^0 x\cdot t^3\cdot\Big(-\frac{dt}{2x}\Big) = -\frac12\int_1^0 t^3\,dt\\
+&= \frac12\int_0^1 t^3\,dt = \frac12\Big[\tfrac14t^4\Big]_0^1 = \frac18
+\end{aligned}\]
+<p>Dass die neue untere Grenze größer ist als die obere, ist erlaubt. Vertauscht man die Grenzen, ändert sich das Vorzeichen.</p>
+</div>
+
+<h3>1.3 Sonderfälle und Abkürzungen</h3>
+
+<div class="special">
+<h4>a) Lineare Substitution: „durch die innere Ableitung teilen“</h4>
+<p>Ist die innere Funktion linear, also \(ax+b\), gilt immer:</p>
+<div class="formula">\[ \int f(ax+b)\,dx = \frac1a\,F(ax+b) + C \]</div>
+<p>Beispiele: \(\int e^{3x-1}dx = \tfrac13e^{3x-1} + C\), \(\int\cos(2x)\,dx = \tfrac12\sin(2x) + C\), \(\int(5x+2)^4dx = \tfrac1{5}\cdot\tfrac{(5x+2)^5}{5} = \tfrac{1}{25}(5x+2)^5 + C\).</p>
+<p class="tip">Diese Abkürzung brauchst du ständig, auch bei der partiellen Integration (z.&nbsp;B. \(v' = e^{2x} \Rightarrow v = \tfrac12e^{2x}\)).</p>
+</div>
+
+<div class="special">
+<h4>b) Logarithmische Integration: Ableitung im Zähler</h4>
+<p>Steht im Zähler die Ableitung des Nenners, ergibt die Substitution \(t = f(x)\) immer \(\int\frac1t\,dt\):</p>
+<div class="formula">\[ \int\frac{f'(x)}{f(x)}\,dx = \ln\big|f(x)\big| + C \]</div>
+<p>Beispiel: \(\displaystyle\int\frac{\cos x}{\sin x}\,dx = \ln|\sin x| + C\). Fehlt nur ein <b>konstanter</b> Faktor, gleicht man ihn aus: \(\displaystyle\int\frac{x}{x^2+1}dx = \frac12\int\frac{2x}{x^2+1}dx = \frac12\ln\big(x^2+1\big) + C\).</p>
+<p class="tip">Betragsstriche nicht vergessen! Sie dürfen nur weg, wenn das Argument sicher positiv ist, z.&nbsp;B. bei \(x^2+1\) oder \(e^x+1\).</p>
+</div>
+
+<div class="special">
+<h4>c) Welche Faktoren dürfen fehlen?</h4>
+<div class="cols2">
+  <div class="card good"><b>Fehlt nur eine Zahl: geht</b><br>\(\int x\,e^{x^2}dx\): Es fehlt die 2 aus \((x^2)' = 2x\).<br>\(= \tfrac12\int e^t\,dt = \tfrac12e^{x^2} + C\)</div>
+  <div class="card bad"><b>Fehlt ein \(x\): geht so nicht</b><br>\(\int e^{x^2}dx\): Nach dem Ersetzen bleibt \(\frac{1}{2x}\) stehen. Dieses Integral hat gar keine elementare Stammfunktion.<br>Falsch: \(\frac{e^{x^2}}{2x}\)</div>
+</div>
+</div>
+
+<div class="special">
+<h4>d) x durch t ausdrücken („umgekehrte“ Substitution)</h4>
+<p>Bleibt nach dem Ersetzen noch ein \(x\) übrig, kann man es oft mit der Substitutionsgleichung durch \(t\) ausdrücken:</p>
+<ul>
+  <li>\(t = x+1 \Rightarrow x = t-1\), z.&nbsp;B. bei \(\int x\sqrt{x+1}\,dx\) (siehe Di 7).</li>
+  <li>\(t = \sqrt x \Rightarrow x = t^2,\ dx = 2t\,dt\), z.&nbsp;B. bei \(\int e^{\sqrt x}dx\) oder \(\int\frac{1}{1+\sqrt x}dx\) (siehe S-Di 2).</li>
+  <li>\(t = e^x \Rightarrow dx = \frac{dt}{t}\), z.&nbsp;B. bei \(\int\frac{e^{2x}}{e^x+1}dx\) (siehe S-Di 3).</li>
+</ul>
+</div>
+
+<div class="special">
+<h4>e) Typische Muster auf einen Blick</h4>
+<table class="decide">
+  <thead><tr><th>Integrand</th><th>Substitution</th><th>Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td>\(g'(x)\cdot\big(g(x)\big)^n\)</td><td>\(t = g(x)\)</td><td>\(\frac{1}{n+1}\big(g(x)\big)^{n+1}\)</td></tr>
+    <tr><td>\(g'(x)\cdot e^{g(x)}\)</td><td>\(t = g(x)\)</td><td>\(e^{g(x)}\)</td></tr>
+    <tr><td>\(\frac{g'(x)}{g(x)}\)</td><td>\(t = g(x)\)</td><td>\(\ln|g(x)|\)</td></tr>
+    <tr><td>\(\cos x\cdot\sin^n x\)</td><td>\(t = \sin x\)</td><td>\(\frac{1}{n+1}\sin^{n+1}x\)</td></tr>
+    <tr><td>\(\sin x\cdot\cos^n x\)</td><td>\(t = \cos x\)</td><td>\(-\frac{1}{n+1}\cos^{n+1}x\)</td></tr>
+    <tr><td>\(\frac{(\ln x)^n}{x}\)</td><td>\(t = \ln x\)</td><td>\(\frac{1}{n+1}(\ln x)^{n+1}\)</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<!-- ===================================================== THEORIE -->
+<section id="theorie">
+<h2><span class="num">2</span> Theorie: Partielle Integration</h2>
+
+<h3>2.1 Herleitung aus der Produktregel</h3>
+<p>Ausgangspunkt ist die Produktregel für zwei Funktionen \(u\) und \(v\):</p>
+\[ \big(u\cdot v\big)' = u'\cdot v + u\cdot v' \]
+<p>Wir integrieren beide Seiten. Links steht die Ableitung von \(u\cdot v\), also ist \(u\cdot v\) eine Stammfunktion davon:</p>
+\[ u\cdot v = \int u'\cdot v\,dx + \int u\cdot v'\,dx \]
+<p>Jetzt stellen wir nach dem Integral \(\int u\cdot v'\,dx\) um und erhalten die Formel.</p>
+
+<div class="formula">
+  <div class="flabel">Partielle Integration (unbestimmt)</div>
+  \[ \int u(x)\cdot v'(x)\,dx \;=\; u(x)\cdot v(x) \;-\; \int u'(x)\cdot v(x)\,dx \]
+  <div class="flabel">Partielle Integration (bestimmt)</div>
+  \[ \int_a^b u(x)\cdot v'(x)\,dx \;=\; \Big[\,u(x)\cdot v(x)\,\Big]_a^b \;-\; \int_a^b u'(x)\cdot v(x)\,dx \]
+</div>
+
+<p><b>Die Idee:</b> Du tauschst ein schwieriges Integral \(\int u\cdot v'\,dx\) gegen ein hoffentlich <i>einfacheres</i> Integral \(\int u'\cdot v\,dx\). Den Faktor \(u\) leitest du ab, den Faktor \(v'\) integrierst du. Das lohnt sich nur, wenn \(u'\cdot v\) einfacher ist als \(u\cdot v'\).</p>
+<p class="tip"><b>Merke beim bestimmten Integral:</b> Die Grenzen gelten für <i>beide</i> Teile, also für \([u\cdot v]_a^b\) <i>und</i> für das Restintegral.</p>
+<p class="tip">Wie die Formel als Flächenbild aussieht, zeigt das Werkzeug <a href="#tool-uv">„Formel als Flächenbild“</a>.</p>
+
+<h3>2.2 Welcher Faktor wird \(u\), welcher \(v'\)?</h3>
+<p>Faustregel <b>LIATE</b>: Der Faktor, dessen Typ in der Liste <b>weiter oben</b> steht, wird \(u\) (abgeleitet). Der andere wird \(v'\) (integriert).</p>
+<table class="liate">
+  <thead><tr><th></th><th>Typ</th><th>Beispiele</th><th>Warum?</th></tr></thead>
+  <tbody>
+    <tr><td class="big">L</td><td>Logarithmus</td><td>\(\ln x,\ \ln(2x+1)\)</td><td>Man kann \(\ln x\) nicht einfach integrieren, aber \((\ln x)' = \tfrac1x\) ist einfach.</td></tr>
+    <tr><td class="big">I</td><td>Inverse Winkelfunktionen</td><td>\(\arctan x\)</td><td>Im LK selten, verhalten sich wie \(\ln\).</td></tr>
+    <tr><td class="big">A</td><td>Algebraisch: Potenzen und Polynome</td><td>\(x,\ x^2,\ 3x-2\)</td><td>Beim Ableiten sinkt der Grad, irgendwann bleibt eine Zahl.</td></tr>
+    <tr><td class="big">T</td><td>Trigonometrisch</td><td>\(\sin x,\ \cos(3x)\)</td><td>Lassen sich leicht integrieren, werden aber nie „einfacher“.</td></tr>
+    <tr><td class="big">E</td><td>Exponentialfunktion</td><td>\(e^x,\ e^{2x},\ e^{-x}\)</td><td>Integrieren ist leicht, \(e^x\) bleibt \(e^x\).</td></tr>
+  </tbody>
+</table>
+<p><b>Kurz:</b> \(u\) = das, was beim <b>Ableiten einfacher</b> wird. \(v'\) = das, was man <b>leicht integrieren</b> kann.</p>
+<div class="cols2">
+  <div class="card good"><b>Gute Wahl</b> bei \(\int x\cdot e^x\,dx\):<br>\(u = x,\ v' = e^x\)<br>Restintegral: \(\int 1\cdot e^x\,dx\), leicht.</div>
+  <div class="card bad"><b>Schlechte Wahl</b>:<br>\(u = e^x,\ v' = x\)<br>Restintegral: \(\int \tfrac12 x^2 e^x\,dx\), noch schwerer!</div>
+</div>
+<p class="tip">Bei \(e^x\cdot\sin x\) (T und E) ist die Wahl egal, aber beim <b>zweiten</b> Schritt muss man bei derselben Wahl bleiben (siehe Phönix-Trick). Üben kannst du die Wahl im <a href="#tool-liate">LIATE-Trainer</a>.</p>
+
+<h3>2.3 Verfahren in 5 Schritten</h3>
+<ol class="steps">
+  <li><b>Produkt erkennen</b> und \(u\) und \(v'\) festlegen (LIATE).</li>
+  <li><b>Hilfstabelle:</b> \(u'\) durch Ableiten, \(v\) durch Integrieren bestimmen.</li>
+  <li><b>In die Formel einsetzen:</b> \(u\cdot v - \int u'\cdot v\,dx\). Das Minus vor dem Integral bezieht sich auf <i>alles</i>, also Klammern setzen.</li>
+  <li><b>Restintegral berechnen</b>, falls nötig mit einem weiteren Schritt partiell oder mit Substitution.</li>
+  <li><b>Abschluss:</b> \(+\,C\) (unbestimmt) oder Grenzen einsetzen (bestimmt). <b>Probe</b>: Ableiten muss den Integranden ergeben.</li>
+</ol>
+
+<div class="example">
+<h4>Beispiel 1: \(\displaystyle\int x\cdot\cos x\,dx\)</h4>
+<div class="uvtab">
+  <div>\(u = x\)</div><div>\(v' = \cos x\)</div>
+  <div>\(u' = 1\)</div><div>\(v = \sin x\)</div>
+</div>
+\[\begin{aligned}
+\int x\cdot\cos x\,dx &= x\cdot\sin x - \int 1\cdot\sin x\,dx\\
+&= x\sin x - (-\cos x) + C\\
+&= x\sin x + \cos x + C
+\end{aligned}\]
+<p><b>Probe</b> (Produktregel): \(\big(x\sin x + \cos x\big)' = \sin x + x\cos x - \sin x = x\cos x\) ✓</p>
+</div>
+
+<div class="example">
+<h4>Beispiel 2 (bestimmt): \(\displaystyle\int_1^e x\cdot\ln x\,dx\)</h4>
+<p>LIATE: \(\ln x\) (L) steht vor \(x\) (A), also \(u=\ln x\).</p>
+<div class="uvtab">
+  <div>\(u = \ln x\)</div><div>\(v' = x\)</div>
+  <div>\(u' = \tfrac1x\)</div><div>\(v = \tfrac12 x^2\)</div>
+</div>
+\[\begin{aligned}
+\int_1^e x\ln x\,dx &= \Big[\tfrac12 x^2\ln x\Big]_1^e - \int_1^e \tfrac1x\cdot\tfrac12x^2\,dx
+= \Big[\tfrac12 x^2\ln x\Big]_1^e - \int_1^e \tfrac12 x\,dx\\
+&= \Big(\tfrac12 e^2\cdot 1 - \tfrac12\cdot 1\cdot 0\Big) - \Big[\tfrac14x^2\Big]_1^e
+= \tfrac12 e^2 - \Big(\tfrac14 e^2 - \tfrac14\Big)\\
+&= \tfrac14 e^2 + \tfrac14 = \frac{e^2+1}{4} \approx 2{,}097
+\end{aligned}\]
+<p>Benutzt: \(\ln e = 1\) und \(\ln 1 = 0\).</p>
+</div>
+
+<h3>2.4 Sonderfälle</h3>
+
+<div class="special">
+<h4>a) Zweimal partiell: \(\displaystyle\int x^2\cdot e^x\,dx\)</h4>
+<p>\(u = x^2,\ v' = e^x \Rightarrow u' = 2x,\ v = e^x\):</p>
+\[ \int x^2e^x\,dx = x^2e^x - \int 2x\,e^x\,dx \]
+<p>Das Restintegral ist noch ein Produkt, also ein zweites Mal partiell mit \(u = 2x,\ v' = e^x \Rightarrow u' = 2,\ v = e^x\):</p>
+\[ \int 2x\,e^x\,dx = 2x\,e^x - \int 2e^x\,dx = 2xe^x - 2e^x \]
+<p>Einsetzen, <b>mit Klammer</b>:</p>
+\[ \int x^2e^x\,dx = x^2e^x - \big(2xe^x - 2e^x\big) + C = e^x\big(x^2-2x+2\big) + C \]
+<p class="tip">Regel: Bei \(x^n\cdot e^x\), \(x^n\cdot\sin x\) oder \(x^n\cdot\cos x\) brauchst du \(n\)-mal partielle Integration. Jedes Mal sinkt der Grad um 1.</p>
+</div>
+
+<div class="special">
+<h4>b) „Phönix-Trick“: \(\displaystyle I=\int e^x\cdot\sin x\,dx\)</h4>
+<p>Hier wird nichts einfacher, aber nach zwei Schritten taucht das Ausgangsintegral \(I\) wieder auf (wie ein Phönix aus der Asche). Dann löst man nach \(I\) auf wie eine Gleichung.</p>
+<p><b>1. Schritt:</b> \(u=\sin x,\ v'=e^x \Rightarrow u'=\cos x,\ v=e^x\)</p>
+\[ I = e^x\sin x - \int e^x\cos x\,dx \]
+<p><b>2. Schritt</b> (wieder die Winkelfunktion als \(u\)!): \(u=\cos x,\ v'=e^x \Rightarrow u'=-\sin x,\ v=e^x\)</p>
+\[ \int e^x\cos x\,dx = e^x\cos x - \int e^x\cdot(-\sin x)\,dx = e^x\cos x + I \]
+<p><b>Einsetzen und nach \(I\) auflösen:</b></p>
+\[\begin{aligned}
+I &= e^x\sin x - \big(e^x\cos x + I\big) = e^x\sin x - e^x\cos x - I\\
+2I &= e^x(\sin x - \cos x)\\
+I &= \tfrac12\,e^x(\sin x-\cos x) + C
+\end{aligned}\]
+<p class="warn"><b>Achtung:</b> Wählt man im 2. Schritt \(u = e^x\), also umgekehrt, macht man den 1. Schritt rückgängig und erhält nur \(I = I\). Das ist wahr, hilft aber nicht weiter. Das \(+C\) erst ganz am Ende hinzufügen.</p>
+</div>
+
+<div class="special">
+<h4>c) Der Trick „\(\ln x = 1\cdot\ln x\)“</h4>
+<p>\(\int\ln x\,dx\) ist auf den ersten Blick gar kein Produkt. Man schreibt einen Faktor 1 dazu:</p>
+<div class="uvtab">
+  <div>\(u = \ln x\)</div><div>\(v' = 1\)</div>
+  <div>\(u' = \tfrac1x\)</div><div>\(v = x\)</div>
+</div>
+\[ \int 1\cdot\ln x\,dx = x\ln x - \int \tfrac1x\cdot x\,dx = x\ln x - \int 1\,dx = x\ln x - x + C \]
+<p class="tip">Dieses Ergebnis solltest du auswendig kennen: \(\int\ln x\,dx = x\ln x - x + C\). Derselbe Trick funktioniert für \((\ln x)^2\) und für \(\sin(\ln x)\).</p>
+</div>
+
+<div class="special">
+<h4>d) Kombination mit Substitution</h4>
+<p><b>Typ 1: Lineare innere Funktion in \(v'\).</b> Bei \(\int x\cdot e^{2x}\,dx\) ist \(v' = e^{2x}\) und damit \(v = \tfrac12 e^{2x}\) (lineare Substitution, „durch die innere Ableitung teilen“):</p>
+\[ \int x\,e^{2x}\,dx = \tfrac12 x\,e^{2x} - \int \tfrac12 e^{2x}\,dx = \tfrac12xe^{2x} - \tfrac14e^{2x} + C = \tfrac14e^{2x}(2x-1)+C \]
+<p><b>Typ 2: Erst substituieren, dann partiell.</b> Bei \(\int e^{\sqrt x}\,dx\): Setze \(t = \sqrt x\), also \(x = t^2\) und \(dx = 2t\,dt\):</p>
+\[ \int e^{\sqrt x}\,dx = \int e^t\cdot 2t\,dt \overset{\text{partiell}}{=} 2\big(te^t - e^t\big) + C = 2e^{\sqrt x}\big(\sqrt x - 1\big) + C \]
+<p><b>Typ 3: Substitution versteckt sich im Produkt.</b> Bei \(\int x^3 e^{x^2}dx = \int x^2\cdot e^{x^2}\cdot x\,dx\): Setze \(t = x^2\), \(dt = 2x\,dx\):</p>
+\[ \int x^3e^{x^2}dx = \tfrac12\int t\,e^t\,dt = \tfrac12 e^t(t-1) + C = \tfrac12 e^{x^2}\big(x^2-1\big)+C \]
+<p class="tip">Bei bestimmten Integralen mit Substitution: <b>Grenzen mit umrechnen</b> (oder zurücksubstituieren und dann die alten Grenzen einsetzen).</p>
+</div>
+
+<h3>2.5 Entscheidungshilfe: Substitution oder partiell?</h3>
+<table class="decide">
+  <thead><tr><th>Du siehst …</th><th>Methode</th><th>Beispiel</th></tr></thead>
+  <tbody>
+    <tr><td>Eine verkettete Funktion <b>und</b> ihre innere Ableitung als Faktor (bis auf eine Zahl)</td><td><span class="tag sub">Substitution</span></td><td>\(\int 2x\,e^{x^2}dx,\ \int\frac{\ln x}{x}dx\)</td></tr>
+    <tr><td>Ein Produkt aus zwei <b>verschiedenen Typen</b> (Polynom · e-Funktion/sin/cos/ln), die <b>nichts miteinander zu tun haben</b></td><td><span class="tag part">Partiell</span></td><td>\(\int x\,e^x dx,\ \int x^2\ln x\,dx\)</td></tr>
+    <tr><td>\(\ln x\) oder \((\ln x)^2\) <b>allein</b></td><td><span class="tag part">Partiell</span> mit \(v'=1\)</td><td>\(\int\ln x\,dx\)</td></tr>
+    <tr><td>\(e^x\) mal \(\sin\)/\(\cos\)</td><td><span class="tag part">Phönix</span></td><td>\(\int e^x\cos x\,dx\)</td></tr>
+    <tr><td>Wurzel oder Quadrat im Inneren (\(e^{\sqrt x}\), \(\sin\sqrt x\), \(x^3e^{x^2}\))</td><td><span class="tag both">Beides</span>: erst Substitution, dann partiell</td><td>\(\int e^{\sqrt x}dx\)</td></tr>
+  </tbody>
+</table>
+<p class="tip"><b>Schnelltest:</b> Leite die „innere Funktion“ ab. Steht das Ergebnis (bis auf einen Zahlenfaktor) als Faktor im Integranden, nimm Substitution. Sonst partiell.</p>
+</section>
+
+<!-- ===================================================== WERKZEUGE -->
+<section id="werkzeuge">
+<h2><span class="num">3</span> Interaktive Werkzeuge</h2>
+
+<div class="tool" id="tool-uv">
+<h3>3.1 Formel als Flächenbild</h3>
+<p>Trägt man \(v\) nach rechts und \(u\) nach oben auf, entsteht eine Kurve. Die <span class="cA">blaue Fläche</span> ist \(\int u\cdot v'\,dx\), die <span class="cB">orange Fläche</span> ist \(\int u'\cdot v\,dx\). Zusammen ergeben sie das Rechteck \(u\cdot v\) (ohne das kleine Rechteck am Startpunkt). Genau das sagt die Formel:</p>
+\[ \underbrace{\int_a^b u\,v'\,dx}_{\text{blau}} + \underbrace{\int_a^b u'\,v\,dx}_{\text{orange}} = \Big[u\cdot v\Big]_a^b \]
+<div class="controls">
+  <label>Beispiel
+    <select id="uvPreset">
+      <option value="0">u = x, v = eˣ (Start bei x = 0)</option>
+      <option value="1">u = ln x, v = x (Start bei x = 1)</option>
+      <option value="2">u = x, v = sin x (Start bei x = 0)</option>
+      <option value="3">u = x², v = x (Start bei x = 0)</option>
+    </select>
+  </label>
+  <label class="grow">Obere Grenze b = <b id="uvBval"></b>
+    <input type="range" id="uvB" min="0" max="1000" value="600">
+  </label>
+</div>
+<canvas id="uvCanvas" class="plot" width="800" height="440"></canvas>
+<div class="readout" id="uvOut"></div>
+</div>
+
+<div class="tool" id="tool-area">
+<h3>3.2 Funktionsplotter und Flächenrechner</h3>
+<p>Zeichnet \(f\) und schraffiert das bestimmte Integral (<span class="cPos">grün</span> = Fläche über der x-Achse zählt positiv, <span class="cNeg">rot</span> = darunter zählt negativ). Berechnet das Integral numerisch und, wenn du eine Stammfunktion \(F\) eingibst, auch \(F(b)-F(a)\). So kannst du jedes Ergebnis der bestimmten Integrale prüfen.</p>
+<div class="controls">
+  <label class="grow">Vorlage
+    <select id="arPreset"></select>
+  </label>
+</div>
+<div class="controls">
+  <label class="grow">f(x) = <input id="arF" type="text" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+</div>
+<div class="controls">
+  <label>a = <input id="arA" type="text" class="short" autocapitalize="off"></label>
+  <label>b = <input id="arB" type="text" class="short" autocapitalize="off"></label>
+  <label class="grow">Stammfunktion F(x) = <input id="arSF" type="text" placeholder="optional" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+</div>
+<div class="controls"><button id="arGo" class="btn">Zeichnen und berechnen</button></div>
+<canvas id="arCanvas" class="plot" width="800" height="440"></canvas>
+<div class="readout" id="arOut"></div>
+<details class="hint"><summary>Eingabe-Hilfe</summary>
+<p>Erlaubt: <code>+ - * / ^ ( )</code>, Zahlen mit Punkt oder Komma, <code>x</code>, <code>e</code>, <code>pi</code>, Funktionen <code>sin cos tan exp ln sqrt abs</code>. Malpunkte darf man weglassen: <code>2x</code>, <code>x e^x</code>, <code>x sin(x)</code>. Beispiele: <code>x^2*e^x</code>, <code>ln(x)^2</code>, <code>sin(sqrt(x))</code>, <code>e^(2x)*sin(x)</code>. Grenzen dürfen Ausdrücke sein: <code>pi/2</code>, <code>e</code>, <code>pi^2</code>.</p>
+</details>
+</div>
+
+<div class="tool" id="tool-probe">
+<h3>3.3 Ableitungs-Probe: Stimmt meine Stammfunktion?</h3>
+<p>Gib den Integranden \(f\) und dein Ergebnis \(F\) (ohne \(+C\)) ein. Das Werkzeug prüft an mehreren Stellen numerisch, ob \(F'(x) = f(x)\) gilt. Das ist dieselbe Probe wie beim Ableiten von Hand.</p>
+<div class="controls"><label class="grow">f(x) = <input id="prF" type="text" value="x^2*e^x" autocapitalize="off" autocorrect="off" spellcheck="false"></label></div>
+<div class="controls"><label class="grow">F(x) = <input id="prSF" type="text" value="e^x*(x^2-2x+2)" autocapitalize="off" autocorrect="off" spellcheck="false"></label></div>
+<div class="controls">
+  <label>Testbereich von <input id="prA" type="text" class="short" value="0.5"></label>
+  <label>bis <input id="prB" type="text" class="short" value="3"></label>
+  <button id="prGo" class="btn">Prüfen</button>
+</div>
+<div class="readout" id="prOut"></div>
+<p class="small">Bei \(\ln\) und \(\sqrt{\ }\) muss der Testbereich im Definitionsbereich liegen (z.&nbsp;B. 0,5 bis 3).</p>
+</div>
+
+<div class="tool" id="tool-liate">
+<h3>3.4 LIATE-Trainer: Welcher Faktor wird \(u\)?</h3>
+<p>Tippe auf den Faktor, den du als \(u\) (wird abgeleitet) wählen würdest.</p>
+<div class="liate-box">
+  <div class="liate-q" id="liateQ">
+    <div class="liate-item" data-u="2" data-why="Logarithmus (L) vor Potenz (A): ln x wird zu 1/x, und x²·(1/x) = x ist leicht."><span class="lprod">\(\int x^2\cdot\ln x\,dx\)</span><button>\(x^2\)</button><button>\(\ln x\)</button></div>
+    <div class="liate-item" data-u="1" data-why="Potenz (A) vor Exponential (E): x wird zu 1, eˣ bleibt eˣ."><span class="lprod">\(\int x\cdot e^{x}\,dx\)</span><button>\(x\)</button><button>\(e^x\)</button></div>
+    <div class="liate-item" data-u="2" data-why="Polynom (A) vor Winkelfunktion (T): 3x+1 wird zu 3."><span class="lprod">\(\int \sin x\cdot(3x+1)\,dx\)</span><button>\(\sin x\)</button><button>\(3x+1\)</button></div>
+    <div class="liate-item" data-u="1" data-why="L vor A. Außerdem kann man ln x gar nicht direkt integrieren, also darf es nicht v' sein."><span class="lprod">\(\int \ln x\cdot\sqrt{x}\,dx\)</span><button>\(\ln x\)</button><button>\(\sqrt x\)</button></div>
+    <div class="liate-item" data-u="2" data-why="A vor E: x² wird nach zwei Schritten zur Zahl. e^(-x) lässt sich leicht integrieren."><span class="lprod">\(\int e^{-x}\cdot x^2\,dx\)</span><button>\(e^{-x}\)</button><button>\(x^2\)</button></div>
+    <div class="liate-item" data-u="0" data-why="T und E: Beides geht (Phönix-Trick). Wichtig ist nur, im zweiten Schritt dieselbe Art von Faktor als u zu nehmen."><span class="lprod">\(\int e^{x}\cdot\cos x\,dx\)</span><button>\(e^x\)</button><button>\(\cos x\)</button></div>
+    <div class="liate-item" data-u="1" data-why="A vor T: x wird zu 1. cos(2x) integriert man zu ½ sin(2x)."><span class="lprod">\(\int x\cdot\cos(2x)\,dx\)</span><button>\(x\)</button><button>\(\cos(2x)\)</button></div>
+    <div class="liate-item" data-u="2" data-why="L vor A, auch wenn die Potenz negativ ist: x⁻² integriert man zu -1/x."><span class="lprod">\(\int \frac{1}{x^2}\cdot\ln x\,dx\)</span><button>\(\frac1{x^2}\)</button><button>\(\ln x\)</button></div>
+    <div class="liate-item" data-u="1" data-why="Der Logarithmus wird u. Er ist mit der Kettenregel leicht abzuleiten: (ln(x+1))' = 1/(x+1)."><span class="lprod">\(\int \ln(x+1)\cdot x\,dx\)</span><button>\(\ln(x+1)\)</button><button>\(x\)</button></div>
+    <div class="liate-item" data-u="2" data-why="A vor E: (2x−5) wird zu 2. e^(3x) integriert man zu ⅓·e^(3x)."><span class="lprod">\(\int e^{3x}\cdot(2x-5)\,dx\)</span><button>\(e^{3x}\)</button><button>\(2x-5\)</button></div>
+    <div class="liate-item" data-u="1" data-why="Achtung, Falle: x·e^(x²) löst man besser mit Substitution (t = x²), weil x die innere Ableitung von x² ist (bis auf den Faktor 2). Partiell klappt hier nicht: e^(x²) hat keine elementare Stammfunktion."><span class="lprod">\(\int x\cdot e^{x^2}\,dx\)</span><button>Keins von beiden: Substitution!</button><button>\(x\)</button></div>
+  </div>
+  <div class="liate-fb" id="liateFb"></div>
+  <div class="controls"><button class="btn" id="liateNext">Nächste Aufgabe</button><span class="score" id="liateScore"></span></div>
+</div>
+</div>
+</section>
+
+<!-- ===================================================== PLAN -->
+<section id="plan">
+<h2><span class="num">4</span> Lernplan Sa 12.12. bis Di 15.12.</h2>
+<p>Jeder Tag hat zwei Blöcke: <span class="tag sub">Substitution</span> 60–90 Minuten und <span class="tag part">Partielle Integration</span> 30–45 Minuten. Am besten erst die Substitution, dann ist das Integrieren schon „warm“. Der Substitutionsblock ist ein <b>Vorschlag</b>. Wenn dein eigener Plan anders aussieht, nimm einfach die passenden Aufgaben daraus. Abgehakte Punkte werden gespeichert, wenn JavaScript läuft.</p>
+
+<div class="day">
+<div class="dayhead"><span class="dname">Sa 12.12.</span><span class="dtitle">Grundlagen beider Verfahren</span><span class="dtime">ca. 1 h 15 + 40 min</span></div>
+<div class="block sub"><span class="tag sub">Substitution</span> ca. 60–90 min</div>
+<ul class="check">
+  <li><label><input type="checkbox" data-k="ssa1"><span>15 min: <a href="#substitution">1.1–1.2</a> Herleitung und Verfahren lesen, dann Beispiel S1 und S2 abdecken und selbst rechnen.</span></label></li>
+  <li><label><input type="checkbox" data-k="ssa2"><span>5 min: <a href="#substitution">1.3 a</a> lineare Substitution und <a href="#substitution">1.3 c</a> lesen.</span></label></li>
+  <li><label><input type="checkbox" data-k="ssa3"><span>40–60 min: <a href="#ssa">Aufgaben S-Sa 1–8</a>.</span></label></li>
+</ul>
+<div class="block part"><span class="tag part">Partielle Integration</span> ca. 40 min</div>
+<ul class="check">
+  <li><label><input type="checkbox" data-k="sa1"><span>10 min: <a href="#theorie">2.1</a> Herleitung lesen und selbst einmal auf einem leeren Blatt herleiten.</span></label></li>
+  <li><label><input type="checkbox" data-k="sa2"><span>5 min: <a href="#theorie">2.3</a> Verfahren lesen, Beispiel 1 abdecken und selbst nachrechnen.</span></label></li>
+  <li><label><input type="checkbox" data-k="sa3"><span>2 min: Werkzeug <a href="#tool-uv">Flächenbild</a> ansehen.</span></label></li>
+  <li><label><input type="checkbox" data-k="sa4"><span>20–25 min: <a href="#sa">Aufgaben Sa 1–8</a>. Nach jeder Aufgabe die Lösung aufklappen.</span></label></li>
+</ul>
+<p class="goal"><b>Ziel:</b> Beide Formeln auswendig. Lineare Substitution ohne Nachdenken. \(x\cdot e^x\), \(x\cdot\sin x\) und \(x\cdot\cos x\) sicher.</p>
+</div>
+
+<div class="day">
+<div class="dayhead"><span class="dname">So 13.12.</span><span class="dtitle">Brüche, ln und die Wahl von u</span><span class="dtime">ca. 1 h 15 + 40 min</span></div>
+<div class="block sub"><span class="tag sub">Substitution</span> ca. 60–90 min</div>
+<ul class="check">
+  <li><label><input type="checkbox" data-k="sso1"><span>5 min: Warm-up: S-Sa 4 und S-Sa 6 ohne Hilfe wiederholen.</span></label></li>
+  <li><label><input type="checkbox" data-k="sso2"><span>10 min: <a href="#substitution">1.3 b</a> logarithmische Integration und <a href="#substitution">1.3 e</a> Muster lesen.</span></label></li>
+  <li><label><input type="checkbox" data-k="sso3"><span>45–70 min: <a href="#sso">Aufgaben S-So 1–8</a>.</span></label></li>
+</ul>
+<div class="block part"><span class="tag part">Partielle Integration</span> ca. 40 min</div>
+<ul class="check">
+  <li><label><input type="checkbox" data-k="so1"><span>5 min: Warm-up: Sa 1 und Sa 5 ohne Hilfe wiederholen.</span></label></li>
+  <li><label><input type="checkbox" data-k="so2"><span>5 min: <a href="#theorie">2.2</a> LIATE lesen und den <a href="#tool-liate">LIATE-Trainer</a> einmal durchspielen.</span></label></li>
+  <li><label><input type="checkbox" data-k="so3"><span>5 min: Beispiel 2 und Sonderfall <a href="#theorie">2.4 c</a> (\(\ln x = 1\cdot\ln x\)) nachrechnen.</span></label></li>
+  <li><label><input type="checkbox" data-k="so4"><span>25 min: <a href="#so">Aufgaben So 1–8</a>.</span></label></li>
+</ul>
+<p class="goal"><b>Ziel:</b> „Zähler = Ableitung des Nenners“ sofort erkennen und den Betrag beim \(\ln\) setzen. Bei jedem Produkt in 5 Sekunden wissen, was \(u\) wird.</p>
+</div>
+
+<div class="day">
+<div class="dayhead"><span class="dname">Mo 14.12.</span><span class="dtitle">Grenzen umrechnen, zweimal partiell, Phönix</span><span class="dtime">ca. 1 h 30 + 45 min</span></div>
+<div class="block sub"><span class="tag sub">Substitution</span> ca. 60–90 min</div>
+<ul class="check">
+  <li><label><input type="checkbox" data-k="smo1"><span>5 min: Beispiel S2 noch einmal ansehen (Grenzen umrechnen).</span></label></li>
+  <li><label><input type="checkbox" data-k="smo2"><span>40 min: <a href="#smo">Aufgaben S-Mo 1–8</a>. Ergebnisse mit dem <a href="#tool-area">Flächenrechner</a> kontrollieren.</span></label></li>
+  <li><label><input type="checkbox" data-k="mo4"><span>25 min: <a href="#theorie">2.5</a> Entscheidungshilfe lesen, dann <a href="#gemischt">gemischte Aufgaben G1–G7</a>.</span></label></li>
+</ul>
+<div class="block part"><span class="tag part">Partielle Integration</span> ca. 45 min</div>
+<ul class="check">
+  <li><label><input type="checkbox" data-k="mo1"><span>3 min: Warm-up: \(\int\ln x\,dx\) und \(\int x\ln x\,dx\) aus dem Kopf.</span></label></li>
+  <li><label><input type="checkbox" data-k="mo2"><span>10 min: Sonderfälle <a href="#theorie">2.4 a und b</a> zuerst lesen, dann abdecken und selbst rechnen.</span></label></li>
+  <li><label><input type="checkbox" data-k="mo3"><span>30 min: <a href="#mo">Aufgaben Mo 1–8</a> (Mo 8 ist optional).</span></label></li>
+</ul>
+<p class="goal"><b>Ziel:</b> Bei bestimmten Integralen nie die Grenzen vergessen. Beim zweiten partiellen Schritt immer eine Klammer setzen. Phönix: Gleichung nach \(I\) auflösen.</p>
+</div>
+
+<div class="day">
+<div class="dayhead"><span class="dname">Di 15.12.</span><span class="dtitle">Kombinieren und Probe-HÜ</span><span class="dtime">ca. 1 h 30 + 40 min</span></div>
+<div class="block sub"><span class="tag sub">Substitution</span> ca. 90 min, mit der Probe-HÜ</div>
+<ul class="check">
+  <li><label><input type="checkbox" data-k="sdi1"><span>5 min: <a href="#substitution">1.3 d</a> „x durch t ausdrücken“ lesen.</span></label></li>
+  <li><label><input type="checkbox" data-k="sdi2"><span>35 min: <a href="#sdi">Aufgaben S-Di 1–8</a> (S-Di 2 und S-Di 3 sind optional).</span></label></li>
+  <li><label><input type="checkbox" data-k="di4"><span>45 min: <a href="#probe">Probe-HÜ</a> unter echten Bedingungen schreiben (30 min, Timer, keine Hilfsmittel), danach 15 min korrigieren.</span></label></li>
+</ul>
+<div class="block part"><span class="tag part">Partielle Integration</span> ca. 40 min</div>
+<ul class="check">
+  <li><label><input type="checkbox" data-k="di1"><span>5 min: Sonderfall <a href="#theorie">2.4 d</a> (Kombination mit Substitution) lesen.</span></label></li>
+  <li><label><input type="checkbox" data-k="di2"><span>25 min: <a href="#di">Aufgaben Di 1–8</a> (Di 8 ist optional).</span></label></li>
+  <li><label><input type="checkbox" data-k="di3"><span>10 min: <a href="#fehler">Typische Fehler</a> für beide Verfahren lesen und mit den eigenen Fehlern aus der Probe-HÜ vergleichen.</span></label></li>
+  <li><label><input type="checkbox" data-k="di5"><span>Falls noch Zeit ist: <a href="#gemischt">gemischte Aufgaben G8–G14</a>.</span></label></li>
+</ul>
+<p class="goal"><b>Ziel:</b> Bei jedem Integral selbst entscheiden: Substitution, partiell oder beides?</p>
+</div>
+
+<div class="day light">
+<div class="dayhead"><span class="dname">Mi 16.12.</span><span class="dtitle">HÜ-Tag</span><span class="dtime">10 min</span></div>
+<ul class="check">
+  <li><label><input type="checkbox" data-k="mi1"><span>Morgens nur den <a href="#spick">Spickzettel</a> lesen. Nichts Neues mehr lernen.</span></label></li>
+</ul>
+</div>
+</section>
+
+<!-- ===================================================== ÜBUNGEN SUBSTITUTION -->
+<section id="uebsub">
+<h2><span class="num">5</span> Übungsaufgaben: Substitution</h2>
+<p class="legend"><span class="lv l1">●</span> Grundlage &nbsp; <span class="lv l2">●●</span> mittel &nbsp; <span class="lv l3">●●●</span> LK-Niveau &nbsp;·&nbsp; Die Aufgaben heißen „S-…“, damit man sie nicht mit den Aufgaben zur partiellen Integration verwechselt.</p>
+<p class="subnav"><a href="#ssa">S-Samstag</a> · <a href="#sso">S-Sonntag</a> · <a href="#smo">S-Montag</a> · <a href="#sdi">S-Dienstag</a></p>
+
+<!-- ---------- S-SAMSTAG -->
+<div class="set" id="ssa">
+<h3>Samstag: Grundform und lineare Substitution</h3>
+
+<div class="task"><div class="tq"><span class="tn">S-Sa 1</span><span class="lv l1">●</span> \(\displaystyle\int (3x-2)^5\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Lineare Substitution \(t = 3x-2,\ dx = \tfrac13dt\):</p>
+\[ \int(3x-2)^5dx = \tfrac13\int t^5dt = \tfrac13\cdot\tfrac{t^6}{6} + C = \tfrac1{18}(3x-2)^6 + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Sa 2</span><span class="lv l1">●</span> \(\displaystyle\int e^{4x+1}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Lineare Substitution, innere Ableitung 4:</p>
+\[ \int e^{4x+1}dx = \tfrac14e^{4x+1} + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Sa 3</span><span class="lv l1">●</span> \(\displaystyle\int \cos\!\Big(\tfrac12x+1\Big)\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Innere Ableitung \(\tfrac12\). Durch \(\tfrac12\) teilen heißt mit 2 multiplizieren:</p>
+\[ \int\cos\Big(\tfrac12x+1\Big)dx = 2\sin\Big(\tfrac12x+1\Big) + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Sa 4</span><span class="lv l1">●</span> \(\displaystyle\int 2x\,\big(x^2+1\big)^4\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = x^2+1,\ \frac{dt}{dx} = 2x \Rightarrow dx = \frac{dt}{2x}\):</p>
+\[ \int2x\cdot t^4\cdot\frac{dt}{2x} = \int t^4dt = \tfrac15t^5 + C = \tfrac15\big(x^2+1\big)^5 + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Sa 5</span><span class="lv l2">●●</span> \(\displaystyle\int x\,e^{-x^2}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = -x^2,\ \frac{dt}{dx} = -2x \Rightarrow dx = -\frac{dt}{2x}\):</p>
+\[ \int x\,e^t\cdot\Big(-\frac{dt}{2x}\Big) = -\tfrac12\int e^tdt = -\tfrac12e^{-x^2} + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Sa 6</span><span class="lv l2">●●</span> \(\displaystyle\int x^2\sqrt{x^3+1}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = x^3+1,\ dx = \frac{dt}{3x^2}\):</p>
+\[ \int x^2\sqrt t\,\frac{dt}{3x^2} = \tfrac13\int t^{1/2}dt = \tfrac13\cdot\tfrac23t^{3/2} + C = \tfrac29\big(x^3+1\big)^{3/2} + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Sa 7</span><span class="lv l2">●●</span> \(\displaystyle\int \cos x\cdot\sin^4x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = \sin x,\ dx = \frac{dt}{\cos x}\):</p>
+\[ \int\cos x\cdot t^4\cdot\frac{dt}{\cos x} = \int t^4dt = \tfrac15\sin^5x + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Sa 8</span><span class="lv l2">●●</span> \(\displaystyle\int \frac{1}{\sqrt{4x+1}}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Schreibe \((4x+1)^{-1/2}\). Lineare Substitution, innere Ableitung 4:</p>
+\[ \int(4x+1)^{-1/2}dx = \tfrac14\cdot\frac{(4x+1)^{1/2}}{1/2} + C = \tfrac12\sqrt{4x+1} + C \]
+</details></div>
+</div>
+
+<!-- ---------- S-SONNTAG -->
+<div class="set" id="sso">
+<h3>Sonntag: Brüche und logarithmische Integration</h3>
+
+<div class="task"><div class="tq"><span class="tn">S-So 1</span><span class="lv l1">●</span> \(\displaystyle\int \frac{2x}{x^2+1}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Zähler = Ableitung des Nenners: \(t = x^2+1\):</p>
+\[ \int\frac{2x}{x^2+1}dx = \int\frac1t\,dt = \ln\big(x^2+1\big) + C \]
+<p>Kein Betrag nötig, weil \(x^2+1 \gt 0\).</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-So 2</span><span class="lv l1">●</span> \(\displaystyle\int \frac{1}{3x-1}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+\[ \int\frac{1}{3x-1}dx = \tfrac13\ln|3x-1| + C \]
+<p>Lineare Substitution mit \(\int\frac1t\,dt = \ln|t|\). Den Betrag nicht vergessen!</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-So 3</span><span class="lv l2">●●</span> \(\displaystyle\int \tan x\,dx\). Tipp: \(\tan x = \frac{\sin x}{\cos x}\).</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = \cos x,\ \frac{dt}{dx} = -\sin x \Rightarrow dx = -\frac{dt}{\sin x}\):</p>
+\[ \int\frac{\sin x}{\cos x}dx = \int\frac{\sin x}{t}\cdot\Big(-\frac{dt}{\sin x}\Big) = -\int\frac1t\,dt = -\ln|\cos x| + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-So 4</span><span class="lv l1">●</span> \(\displaystyle\int \frac{e^x}{e^x+1}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Zähler = Ableitung des Nenners:</p>
+\[ \int\frac{e^x}{e^x+1}dx = \ln\big(e^x+1\big) + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-So 5</span><span class="lv l2">●●</span> \(\displaystyle\int \frac{x+1}{x^2+2x+5}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = x^2+2x+5,\ \frac{dt}{dx} = 2x+2 = 2(x+1)\). Es fehlt also nur der Faktor 2:</p>
+\[ \int\frac{x+1}{x^2+2x+5}dx = \frac12\int\frac{2x+2}{x^2+2x+5}dx = \tfrac12\ln\big(x^2+2x+5\big) + C \]
+<p>Kein Betrag nötig: \(x^2+2x+5 = (x+1)^2+4 \gt 0\).</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-So 6</span><span class="lv l2">●●</span> \(\displaystyle\int \frac{1}{x\ln x}\,dx\) für \(x \gt 1\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = \ln x,\ dx = x\,dt\):</p>
+\[ \int\frac{1}{x\cdot t}\cdot x\,dt = \int\frac1t\,dt = \ln|\ln x| + C = \ln(\ln x) + C \quad(\text{da } \ln x \gt 0) \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-So 7</span><span class="lv l2">●●</span> \(\displaystyle\int \frac{(\ln x)^3}{x}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = \ln x,\ dx = x\,dt\):</p>
+\[ \int\frac{t^3}{x}\cdot x\,dt = \int t^3dt = \tfrac14(\ln x)^4 + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-So 8</span><span class="lv l3">●●●</span> \(\displaystyle\int \frac{x}{\big(x^2+1\big)^3}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = x^2+1,\ dx = \frac{dt}{2x}\):</p>
+\[ \int\frac{x}{t^3}\cdot\frac{dt}{2x} = \tfrac12\int t^{-3}dt = \tfrac12\cdot\frac{t^{-2}}{-2} + C = -\frac{1}{4\big(x^2+1\big)^2} + C \]
+<p>Achtung: Das ist <b>kein</b> \(\ln\), weil der Nenner hoch 3 steht.</p>
+</details></div>
+</div>
+
+<!-- ---------- S-MONTAG -->
+<div class="set" id="smo">
+<h3>Montag: Bestimmte Integrale, Grenzen umrechnen</h3>
+
+<div class="task"><div class="tq"><span class="tn">S-Mo 1</span><span class="lv l1">●</span> \(\displaystyle\int_0^1 (2x+1)^3\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = 2x+1\), Grenzen \(0 \to 1,\ 1 \to 3\):</p>
+\[ \int_0^1(2x+1)^3dx = \tfrac12\int_1^3t^3dt = \tfrac12\Big[\tfrac14t^4\Big]_1^3 = \tfrac18(81-1) = 10 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Mo 2</span><span class="lv l2">●●</span> \(\displaystyle\int_0^2 x\,e^{x^2}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = x^2,\ dx = \frac{dt}{2x}\), Grenzen \(0 \to 0,\ 2 \to 4\):</p>
+\[ \int_0^2xe^{x^2}dx = \tfrac12\int_0^4e^tdt = \tfrac12\big(e^4 - 1\big) \approx 26{,}80 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Mo 3</span><span class="lv l2">●●</span> \(\displaystyle\int_0^{\pi/2} \sin^2x\cdot\cos x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = \sin x\), Grenzen \(0 \to 0,\ \tfrac\pi2 \to 1\):</p>
+\[ \int_0^{\pi/2}\sin^2x\cos x\,dx = \int_0^1t^2dt = \Big[\tfrac13t^3\Big]_0^1 = \tfrac13 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Mo 4</span><span class="lv l2">●●</span> \(\displaystyle\int_1^e \frac{(\ln x)^2}{x}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = \ln x\), Grenzen \(1 \to 0,\ e \to 1\):</p>
+\[ \int_1^e\frac{(\ln x)^2}{x}dx = \int_0^1t^2dt = \tfrac13 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Mo 5</span><span class="lv l2">●●</span> \(\displaystyle\int_0^3 \frac{x}{\sqrt{x^2+16}}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = x^2+16,\ dx = \frac{dt}{2x}\), Grenzen \(0 \to 16,\ 3 \to 25\):</p>
+\[ \int_0^3\frac{x}{\sqrt{x^2+16}}dx = \tfrac12\int_{16}^{25}t^{-1/2}dt = \Big[\sqrt t\Big]_{16}^{25} = 5 - 4 = 1 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Mo 6</span><span class="lv l2">●●</span> \(\displaystyle\int_{-1}^{1} x\,\big(x^2+1\big)^3\,dx\). Begründe das Ergebnis auf zwei Arten.</div>
+<details class="sol"><summary>Lösung</summary>
+<p><b>Mit Substitution:</b> \(t = x^2+1\), Grenzen \(-1 \to 2,\ 1 \to 2\). Untere und obere Grenze sind gleich, also</p>
+\[ \int_{-1}^1x\big(x^2+1\big)^3dx = \tfrac12\int_2^2t^3dt = 0 \]
+<p><b>Mit Symmetrie:</b> \(f(-x) = -x\big(x^2+1\big)^3 = -f(x)\). Der Graph ist also punktsymmetrisch zum Ursprung. Die Flächen links und rechts von 0 sind gleich groß und haben verschiedene Vorzeichen, sie heben sich auf.</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Mo 7</span><span class="lv l2">●●</span> \(\displaystyle\int_0^{\ln 2} \frac{e^x}{e^x+1}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = e^x+1\), Grenzen \(0 \to 2,\ \ln2 \to 3\):</p>
+\[ \int_0^{\ln2}\frac{e^x}{e^x+1}dx = \int_2^3\frac1t\,dt = \ln3 - \ln2 = \ln\tfrac32 \approx 0{,}405 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Mo 8</span><span class="lv l3">●●●</span> \(\displaystyle\int_0^{\pi/4} \tan x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Stammfunktion aus S-So 3: \(-\ln|\cos x|\).</p>
+\[ \int_0^{\pi/4}\tan x\,dx = \Big[-\ln(\cos x)\Big]_0^{\pi/4} = -\ln\tfrac{\sqrt2}{2} + \ln 1 = -\ln\big(2^{-1/2}\big) = \tfrac12\ln2 \approx 0{,}347 \]
+</details></div>
+</div>
+
+<!-- ---------- S-DIENSTAG -->
+<div class="set" id="sdi">
+<h3>Dienstag: x durch t ausdrücken, Fehler finden, Begründen</h3>
+
+<div class="task"><div class="tq"><span class="tn">S-Di 1</span><span class="lv l2">●●</span> \(\displaystyle\int \frac{x}{\sqrt{x+1}}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = x+1 \Rightarrow x = t-1,\ dx = dt\):</p>
+\[ \int\frac{t-1}{\sqrt t}dt = \int\big(t^{1/2} - t^{-1/2}\big)dt = \tfrac23t^{3/2} - 2t^{1/2} + C = \tfrac23(x+1)^{3/2} - 2\sqrt{x+1} + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Di 2</span><span class="lv l3">●●●</span> \(\displaystyle\int \frac{1}{1+\sqrt x}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = \sqrt x \Rightarrow x = t^2,\ dx = 2t\,dt\):</p>
+\[ \int\frac{2t}{1+t}dt = 2\int\frac{(1+t) - 1}{1+t}dt = 2\int\Big(1 - \frac{1}{1+t}\Big)dt = 2t - 2\ln(1+t) + C \]
+\[ = 2\sqrt x - 2\ln\big(1+\sqrt x\big) + C \]
+<p>Der Trick im Zähler: \(t = (1+t) - 1\) ergänzen, dann kann man den Bruch aufteilen.</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Di 3</span><span class="lv l3">●●●</span> \(\displaystyle\int \frac{e^{2x}}{e^x+1}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = e^x,\ \frac{dt}{dx} = e^x \Rightarrow dx = \frac{dt}{t}\). Außerdem \(e^{2x} = t^2\):</p>
+\[ \int\frac{t^2}{t+1}\cdot\frac{dt}{t} = \int\frac{t}{t+1}dt = \int\Big(1 - \frac1{t+1}\Big)dt = t - \ln(t+1) + C = e^x - \ln\big(e^x+1\big) + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Di 4</span><span class="lv l2">●●</span> \(\displaystyle\int_1^4 \frac{e^{\sqrt x}}{\sqrt x}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = \sqrt x,\ \frac{dt}{dx} = \frac{1}{2\sqrt x} \Rightarrow dx = 2\sqrt x\,dt\). Grenzen \(1 \to 1,\ 4 \to 2\):</p>
+\[ \int_1^4\frac{e^{\sqrt x}}{\sqrt x}dx = \int_1^2\frac{e^t}{\sqrt x}\cdot2\sqrt x\,dt = 2\int_1^2e^tdt = 2\big(e^2 - e\big) \approx 9{,}34 \]
+<p>Vergleiche mit Probe-HÜ 6: Dort fehlt das \(\frac{1}{\sqrt x}\), deshalb braucht man dort zusätzlich die partielle Integration.</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Di 5</span><span class="lv l3">●●●</span> \(\displaystyle\int_0^{\pi} \sin^3x\,dx\). Tipp: \(\sin^3x = \sin x\cdot\big(1-\cos^2x\big)\).</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = \cos x,\ dx = -\frac{dt}{\sin x}\). Grenzen \(0 \to 1,\ \pi \to -1\):</p>
+\[ \int_0^\pi\sin x\big(1-\cos^2x\big)dx = -\int_1^{-1}\big(1-t^2\big)dt = \int_{-1}^1\big(1-t^2\big)dt = \Big[t - \tfrac13t^3\Big]_{-1}^1 = \tfrac23 + \tfrac23 = \tfrac43 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Di 6</span><span class="lv l2">●●</span> <b>Fehler finden.</b> Tom rechnet:
+\(\displaystyle\int_0^2 2x\big(x^2+1\big)^3dx = \int_0^2 t^3\,dt = \Big[\tfrac14t^4\Big]_0^2 = 4\).
+Finde den Fehler und rechne richtig.</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Tom hat die <b>Grenzen nicht umgerechnet</b>. Mit \(t = x^2+1\) wird aus \(x = 0\) die Grenze \(t = 1\) und aus \(x = 2\) die Grenze \(t = 5\):</p>
+\[ \int_0^22x\big(x^2+1\big)^3dx = \int_1^5t^3dt = \Big[\tfrac14t^4\Big]_1^5 = \tfrac14(625 - 1) = 156 \]
+<p>Alternativ rücksubstituieren: \(\big[\tfrac14(x^2+1)^4\big]_0^2 = \tfrac14(625-1) = 156\).</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Di 7</span><span class="lv l3">●●●</span> Bestimme \(k \gt 0\) so, dass \(\displaystyle\int_0^k \frac{2x}{x^2+1}\,dx = \ln 2\) gilt.</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Stammfunktion (S-So 1): \(\ln(x^2+1)\).</p>
+\[ \int_0^k\frac{2x}{x^2+1}dx = \ln\big(k^2+1\big) - \ln 1 = \ln\big(k^2+1\big) \overset{!}{=} \ln2 \]
+\[ \Rightarrow k^2+1 = 2 \Rightarrow k^2 = 1 \Rightarrow k = 1 \quad(\text{da } k \gt 0) \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">S-Di 8</span><span class="lv l3">●●●</span> <b>Begründung.</b> Zeige mit Substitution, dass \(\displaystyle\int\frac{f'(x)}{f(x)}\,dx = \ln|f(x)| + C\) gilt (für \(f(x) \ne 0\)), und bestätige das Ergebnis durch Ableiten.</div>
+<details class="sol"><summary>Lösung</summary>
+<p><b>Substitution:</b> \(t = f(x),\ \frac{dt}{dx} = f'(x) \Rightarrow dx = \frac{dt}{f'(x)}\):</p>
+\[ \int\frac{f'(x)}{t}\cdot\frac{dt}{f'(x)} = \int\frac1t\,dt = \ln|t| + C = \ln|f(x)| + C \]
+<p><b>Probe durch Ableiten</b> (Kettenregel mit \((\ln|u|)' = \frac1u\)):</p>
+\[ \Big(\ln|f(x)|\Big)' = \frac{1}{f(x)}\cdot f'(x) = \frac{f'(x)}{f(x)}\ ✓ \]
+</details></div>
+</div>
+</section>
+
+<!-- ===================================================== AUFGABEN -->
+<section id="aufgaben">
+<h2><span class="num">6</span> Übungsaufgaben: Partielle Integration</h2>
+<p class="legend"><span class="lv l1">●</span> Grundlage &nbsp; <span class="lv l2">●●</span> mittel &nbsp; <span class="lv l3">●●●</span> LK-Niveau &nbsp;·&nbsp; Kontrolliere bestimmte Integrale auch mit dem <a href="#tool-area">Flächenrechner</a> und Stammfunktionen mit der <a href="#tool-probe">Ableitungs-Probe</a>.</p>
+
+<p class="subnav"><a href="#sa">Samstag</a> · <a href="#so">Sonntag</a> · <a href="#mo">Montag</a> · <a href="#di">Dienstag</a></p>
+<!-- ---------- SAMSTAG -->
+<div class="set" id="sa">
+<h3>Samstag: Grundlagen</h3>
+
+<div class="task"><div class="tq"><span class="tn">Sa 1</span><span class="lv l1">●</span> \(\displaystyle\int x\cdot e^x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = x,\ v' = e^x \;\Rightarrow\; u' = 1,\ v = e^x\)</p>
+\[ \int x e^x dx = xe^x - \int 1\cdot e^x dx = xe^x - e^x + C = (x-1)\,e^x + C \]
+<p>Probe: \(\big((x-1)e^x\big)' = e^x + (x-1)e^x = xe^x\) ✓</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Sa 2</span><span class="lv l1">●</span> \(\displaystyle\int x\cdot\sin x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = x,\ v' = \sin x \;\Rightarrow\; u' = 1,\ v = -\cos x\)</p>
+\[ \int x\sin x\,dx = -x\cos x - \int 1\cdot(-\cos x)\,dx = -x\cos x + \int\cos x\,dx = -x\cos x + \sin x + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Sa 3</span><span class="lv l1">●</span> \(\displaystyle\int x\cdot e^{-x}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = x,\ v' = e^{-x} \;\Rightarrow\; u' = 1,\ v = -e^{-x}\) (innere Ableitung \(-1\))</p>
+\[ \int xe^{-x}dx = -xe^{-x} - \int(-e^{-x})\,dx = -xe^{-x} + \int e^{-x}dx = -xe^{-x} - e^{-x} + C = -(x+1)\,e^{-x} + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Sa 4</span><span class="lv l1">●</span> \(\displaystyle\int (2x+3)\cdot e^x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = 2x+3,\ v' = e^x \;\Rightarrow\; u' = 2,\ v = e^x\)</p>
+\[ \int(2x+3)e^x dx = (2x+3)e^x - \int 2e^x dx = (2x+3)e^x - 2e^x + C = (2x+1)\,e^x + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Sa 5</span><span class="lv l2">●●</span> \(\displaystyle\int_0^1 x\cdot e^x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Wie Sa 1, aber mit Grenzen in beiden Teilen:</p>
+\[ \int_0^1 xe^x dx = \Big[xe^x\Big]_0^1 - \int_0^1 e^x dx = (e - 0) - \Big[e^x\Big]_0^1 = e - (e - 1) = 1 \]
+<p>Alternativ: \(\big[(x-1)e^x\big]_0^1 = 0 - (-1) = 1\).</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Sa 6</span><span class="lv l2">●●</span> \(\displaystyle\int_0^{\pi} x\cdot\cos x\,dx\). Deute das Vorzeichen des Ergebnisses.</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = x,\ v' = \cos x \;\Rightarrow\; u' = 1,\ v = \sin x\)</p>
+\[\begin{aligned}
+\int_0^\pi x\cos x\,dx &= \Big[x\sin x\Big]_0^\pi - \int_0^\pi\sin x\,dx = (\pi\cdot 0 - 0) - \Big[-\cos x\Big]_0^\pi\\
+&= 0 - \big(-\cos\pi - (-\cos 0)\big) = -\big(1 + 1\big) = -2
+\end{aligned}\]
+<p><b>Deutung:</b> Für \(0 \lt x \lt \tfrac\pi2\) liegt der Graph über der x-Achse, für \(\tfrac\pi2 \lt x \lt \pi\) darunter. Das Ergebnis ist negativ, weil die Fläche unter der Achse größer ist. Im <a href="#tool-area">Flächenrechner</a> kannst du das sehen.</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Sa 7</span><span class="lv l2">●●</span> \(\displaystyle\int_0^{\pi/2} (x+1)\cdot\sin x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = x+1,\ v' = \sin x \;\Rightarrow\; u' = 1,\ v = -\cos x\)</p>
+\[\begin{aligned}
+\int_0^{\pi/2}(x+1)\sin x\,dx &= \Big[-(x+1)\cos x\Big]_0^{\pi/2} + \int_0^{\pi/2}\cos x\,dx\\
+&= \big(0 - (-1)\big) + \Big[\sin x\Big]_0^{\pi/2} = 1 + 1 = 2
+\end{aligned}\]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Sa 8</span><span class="lv l2">●●</span> \(\displaystyle\int (3x-2)\cos x\,dx\). Mache die Probe durch Ableiten.</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = 3x-2,\ v' = \cos x \;\Rightarrow\; u' = 3,\ v = \sin x\)</p>
+\[ \int(3x-2)\cos x\,dx = (3x-2)\sin x - \int 3\sin x\,dx = (3x-2)\sin x + 3\cos x + C \]
+<p>Probe: \(3\sin x + (3x-2)\cos x - 3\sin x = (3x-2)\cos x\) ✓</p>
+</details></div>
+</div>
+
+<!-- ---------- SONNTAG -->
+<div class="set" id="so">
+<h3>Sonntag: Wahl von u und Logarithmus</h3>
+
+<div class="task"><div class="tq"><span class="tn">So 1</span><span class="lv l1">●</span> Gib jeweils \(u\) und \(v'\) an und begründe kurz (nicht ausrechnen):<br>
+a) \(\int x\ln x\,dx\) &nbsp; b) \(\int x^2e^x\,dx\) &nbsp; c) \(\int x\cos x\,dx\) &nbsp; d) \(\int e^x\cos x\,dx\) &nbsp; e) \(\int x^3\ln x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<ul>
+<li>a) \(u = \ln x,\ v' = x\): L vor A. \(\ln x\) kann man nicht leicht integrieren.</li>
+<li>b) \(u = x^2,\ v' = e^x\): A vor E. Der Grad sinkt (zweimal partiell nötig).</li>
+<li>c) \(u = x,\ v' = \cos x\): A vor T.</li>
+<li>d) Egal (T und E sind gleichwertig), Phönix-Trick. Im 2. Schritt dieselbe Art wieder als \(u\) wählen.</li>
+<li>e) \(u = \ln x,\ v' = x^3\): L vor A.</li>
+</ul>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">So 2</span><span class="lv l1">●</span> \(\displaystyle\int \ln x\,dx\) (ohne nachzusehen!)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = \ln x,\ v' = 1 \;\Rightarrow\; u' = \tfrac1x,\ v = x\)</p>
+\[ \int\ln x\,dx = x\ln x - \int\tfrac1x\cdot x\,dx = x\ln x - x + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">So 3</span><span class="lv l1">●</span> \(\displaystyle\int x\cdot\ln x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = \ln x,\ v' = x \;\Rightarrow\; u' = \tfrac1x,\ v = \tfrac12x^2\)</p>
+\[ \int x\ln x\,dx = \tfrac12x^2\ln x - \int\tfrac1x\cdot\tfrac12x^2\,dx = \tfrac12x^2\ln x - \int\tfrac12x\,dx = \tfrac12x^2\ln x - \tfrac14x^2 + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">So 4</span><span class="lv l2">●●</span> \(\displaystyle\int x^2\cdot\ln x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = \ln x,\ v' = x^2 \;\Rightarrow\; u' = \tfrac1x,\ v = \tfrac13x^3\)</p>
+\[ \int x^2\ln x\,dx = \tfrac13x^3\ln x - \int\tfrac13x^2\,dx = \tfrac13x^3\ln x - \tfrac19x^3 + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">So 5</span><span class="lv l2">●●</span> \(\displaystyle\int \frac{\ln x}{x^2}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Schreibe \(\frac{\ln x}{x^2} = \ln x\cdot x^{-2}\). \(u = \ln x,\ v' = x^{-2} \;\Rightarrow\; u' = \tfrac1x,\ v = -x^{-1} = -\tfrac1x\)</p>
+\[ \int\frac{\ln x}{x^2}dx = -\frac{\ln x}{x} - \int\tfrac1x\cdot\Big(-\tfrac1x\Big)dx = -\frac{\ln x}{x} + \int x^{-2}dx = -\frac{\ln x}{x} - \frac1x + C = -\frac{\ln x + 1}{x} + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">So 6</span><span class="lv l2">●●</span> \(\displaystyle\int_1^e \ln x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+\[ \int_1^e\ln x\,dx = \Big[x\ln x - x\Big]_1^e = (e\cdot1 - e) - (1\cdot 0 - 1) = 0 + 1 = 1 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">So 7</span><span class="lv l2">●●</span> \(\displaystyle\int_1^e x^2\ln x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Stammfunktion aus So 4:</p>
+\[ \int_1^e x^2\ln x\,dx = \Big[\tfrac13x^3\ln x - \tfrac19x^3\Big]_1^e = \Big(\tfrac13e^3 - \tfrac19e^3\Big) - \Big(0 - \tfrac19\Big) = \tfrac29e^3 + \tfrac19 = \frac{2e^3+1}{9} \approx 4{,}574 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">So 8</span><span class="lv l3">●●●</span> \(\displaystyle\int (\ln x)^2\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = (\ln x)^2,\ v' = 1 \;\Rightarrow\; u' = 2\ln x\cdot\tfrac1x\) (Kettenregel), \(v = x\)</p>
+\[\begin{aligned}
+\int(\ln x)^2dx &= x(\ln x)^2 - \int 2\ln x\cdot\tfrac1x\cdot x\,dx = x(\ln x)^2 - 2\int\ln x\,dx\\
+&= x(\ln x)^2 - 2\big(x\ln x - x\big) + C = x(\ln x)^2 - 2x\ln x + 2x + C
+\end{aligned}\]
+</details></div>
+</div>
+
+<!-- ---------- MONTAG -->
+<div class="set" id="mo">
+<h3>Montag: Zweimal partiell und Phönix</h3>
+
+<div class="task"><div class="tq"><span class="tn">Mo 1</span><span class="lv l2">●●</span> \(\displaystyle\int x^2\cdot e^{-x}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>1. Schritt: \(u = x^2,\ v' = e^{-x} \;\Rightarrow\; u' = 2x,\ v = -e^{-x}\)</p>
+\[ \int x^2e^{-x}dx = -x^2e^{-x} + \int 2x\,e^{-x}dx \]
+<p>2. Schritt (wie Sa 3, mal 2): \(\int 2xe^{-x}dx = 2\cdot\big(-(x+1)e^{-x}\big) = -(2x+2)e^{-x}\)</p>
+\[ \int x^2e^{-x}dx = -x^2e^{-x} - (2x+2)e^{-x} + C = -\big(x^2+2x+2\big)e^{-x} + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Mo 2</span><span class="lv l2">●●</span> \(\displaystyle\int x^2\cdot\sin x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>1. Schritt: \(u = x^2,\ v' = \sin x \;\Rightarrow\; u' = 2x,\ v = -\cos x\)</p>
+\[ \int x^2\sin x\,dx = -x^2\cos x + \int 2x\cos x\,dx \]
+<p>2. Schritt (Beispiel 1, mal 2): \(\int 2x\cos x\,dx = 2(x\sin x + \cos x)\)</p>
+\[ \int x^2\sin x\,dx = -x^2\cos x + 2x\sin x + 2\cos x + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Mo 3</span><span class="lv l2">●●</span> \(\displaystyle\int e^x\cdot\cos x\,dx\) (Phönix)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Sei \(I = \int e^x\cos x\,dx\). 1. Schritt: \(u = \cos x,\ v' = e^x \;\Rightarrow\; u' = -\sin x,\ v = e^x\)</p>
+\[ I = e^x\cos x + \int e^x\sin x\,dx \]
+<p>2. Schritt: \(u = \sin x,\ v' = e^x \;\Rightarrow\; u' = \cos x,\ v = e^x\)</p>
+\[ \int e^x\sin x\,dx = e^x\sin x - \int e^x\cos x\,dx = e^x\sin x - I \]
+\[ I = e^x\cos x + e^x\sin x - I \;\Rightarrow\; 2I = e^x(\sin x+\cos x) \;\Rightarrow\; I = \tfrac12e^x(\sin x + \cos x) + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Mo 4</span><span class="lv l2">●●</span> \(\displaystyle\int \sin^2 x\,dx\). Tipp: \(\sin^2x = \sin x\cdot\sin x\) und \(\cos^2x = 1-\sin^2x\).</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Sei \(I = \int\sin x\cdot\sin x\,dx\). \(u = \sin x,\ v' = \sin x \;\Rightarrow\; u' = \cos x,\ v = -\cos x\)</p>
+\[\begin{aligned}
+I &= -\sin x\cos x + \int\cos^2x\,dx = -\sin x\cos x + \int\big(1 - \sin^2x\big)dx\\
+&= -\sin x\cos x + x - I\\
+2I &= x - \sin x\cos x \;\Rightarrow\; I = \tfrac12\big(x - \sin x\cos x\big) + C
+\end{aligned}\]
+<p>Das ist ein Phönix-Trick ohne e-Funktion.</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Mo 5</span><span class="lv l2">●●</span> \(\displaystyle\int_0^1 x^2 e^x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Stammfunktion aus 2.4 a: \(e^x(x^2-2x+2)\)</p>
+\[ \int_0^1 x^2e^x dx = \Big[e^x\big(x^2-2x+2\big)\Big]_0^1 = e\cdot1 - 1\cdot2 = e - 2 \approx 0{,}718 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Mo 6</span><span class="lv l3">●●●</span> \(\displaystyle\int e^{2x}\cdot\sin x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Sei \(I = \int e^{2x}\sin x\,dx\). 1. Schritt: \(u = \sin x,\ v' = e^{2x} \;\Rightarrow\; u' = \cos x,\ v = \tfrac12e^{2x}\)</p>
+\[ I = \tfrac12e^{2x}\sin x - \tfrac12\int e^{2x}\cos x\,dx \]
+<p>2. Schritt: \(u = \cos x,\ v' = e^{2x} \;\Rightarrow\; u' = -\sin x,\ v = \tfrac12e^{2x}\)</p>
+\[ \int e^{2x}\cos x\,dx = \tfrac12e^{2x}\cos x + \tfrac12\int e^{2x}\sin x\,dx = \tfrac12e^{2x}\cos x + \tfrac12 I \]
+<p>Einsetzen:</p>
+\[\begin{aligned}
+I &= \tfrac12e^{2x}\sin x - \tfrac14e^{2x}\cos x - \tfrac14I\\
+\tfrac54 I &= e^{2x}\Big(\tfrac12\sin x - \tfrac14\cos x\Big) \quad\big|\cdot\tfrac45\\
+I &= \tfrac15e^{2x}\big(2\sin x - \cos x\big) + C
+\end{aligned}\]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Mo 7</span><span class="lv l2">●●</span> \(\displaystyle\int_0^{\pi} e^x\sin x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Stammfunktion aus 2.4 b: \(\tfrac12e^x(\sin x - \cos x)\)</p>
+\[ \int_0^\pi e^x\sin x\,dx = \Big[\tfrac12e^x(\sin x - \cos x)\Big]_0^\pi = \tfrac12e^\pi(0+1) - \tfrac12(0-1) = \frac{e^\pi+1}{2} \approx 12{,}07 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Mo 8</span><span class="lv l3">●●●</span> \(\displaystyle\int x^3 e^x\,dx\) (optional)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>1. Schritt: \(u = x^3,\ v' = e^x\):</p>
+\[ \int x^3e^x dx = x^3e^x - 3\int x^2e^x dx = x^3e^x - 3e^x\big(x^2-2x+2\big) + C = e^x\big(x^3 - 3x^2 + 6x - 6\big) + C \]
+<p><b>Abkürzung (Tabellenmethode):</b> Leite \(x^3\) so lange ab, bis 0 herauskommt (\(x^3, 3x^2, 6x, 6\)), und nimm die Vorzeichen abwechselnd \(+,-,+,-\). Bei \(e^x\) ergibt das \(e^x(x^3 - 3x^2 + 6x - 6)\).</p>
+</details></div>
+</div>
+
+<!-- ---------- DIENSTAG -->
+<div class="set" id="di">
+<h3>Dienstag: Kombination mit Substitution</h3>
+
+<div class="task"><div class="tq"><span class="tn">Di 1</span><span class="lv l1">●</span> \(\displaystyle\int x\cdot e^{2x}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = x,\ v' = e^{2x} \;\Rightarrow\; u' = 1,\ v = \tfrac12e^{2x}\)</p>
+\[ \int xe^{2x}dx = \tfrac12xe^{2x} - \int\tfrac12e^{2x}dx = \tfrac12xe^{2x} - \tfrac14e^{2x} + C = \tfrac14e^{2x}(2x-1) + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Di 2</span><span class="lv l2">●●</span> \(\displaystyle\int x\cdot\cos(3x)\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = x,\ v' = \cos(3x) \;\Rightarrow\; u' = 1,\ v = \tfrac13\sin(3x)\)</p>
+\[ \int x\cos(3x)\,dx = \tfrac13x\sin(3x) - \tfrac13\int\sin(3x)\,dx = \tfrac13x\sin(3x) + \tfrac19\cos(3x) + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Di 3</span><span class="lv l2">●●</span> \(\displaystyle\int \ln(2x+1)\,dx\) für \(x \gt -\tfrac12\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><b>Weg 1: Erst Substitution.</b> \(t = 2x+1,\ dt = 2\,dx \Rightarrow dx = \tfrac12dt\):</p>
+\[ \int\ln(2x+1)\,dx = \tfrac12\int\ln t\,dt = \tfrac12\big(t\ln t - t\big) + C = \tfrac12(2x+1)\ln(2x+1) - x + C' \]
+<p>(Das \(-\tfrac12\) aus \(-\tfrac12(2x+1) = -x - \tfrac12\) steckt in der Konstanten \(C'\).)</p>
+<p><b>Weg 2: Direkt partiell mit einem Trick.</b> \(u = \ln(2x+1),\ v' = 1\). Wähle als Stammfunktion \(v = x + \tfrac12\) statt \(v = x\) (erlaubt, \(+\tfrac12\) ist eine Konstante). \(u' = \frac{2}{2x+1}\), also</p>
+\[ \int\ln(2x+1)\,dx = \Big(x+\tfrac12\Big)\ln(2x+1) - \int\frac{2}{2x+1}\cdot\frac{2x+1}{2}\,dx = \Big(x+\tfrac12\Big)\ln(2x+1) - x + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Di 4</span><span class="lv l2">●●</span> \(\displaystyle\int x^3\cdot e^{x^2}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Substitution \(t = x^2,\ dt = 2x\,dx\). Schreibe \(x^3e^{x^2}dx = x^2\cdot e^{x^2}\cdot x\,dx = t\cdot e^t\cdot\tfrac12dt\):</p>
+\[ \int x^3e^{x^2}dx = \tfrac12\int te^t\,dt \overset{\text{Sa 1}}{=} \tfrac12(t-1)e^t + C = \tfrac12\big(x^2-1\big)e^{x^2} + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Di 5</span><span class="lv l2">●●</span> \(\displaystyle\int e^{\sqrt{x}}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = \sqrt x \Rightarrow x = t^2,\ dx = 2t\,dt\):</p>
+\[ \int e^{\sqrt x}dx = \int 2t\,e^t\,dt = 2(t-1)e^t + C = 2\big(\sqrt x - 1\big)e^{\sqrt x} + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Di 6</span><span class="lv l3">●●●</span> \(\displaystyle\int_0^{\pi^2} \sin\big(\sqrt{x}\big)\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = \sqrt x,\ dx = 2t\,dt\). Grenzen: \(x = 0 \Rightarrow t = 0\), \(x = \pi^2 \Rightarrow t = \pi\).</p>
+\[ \int_0^{\pi^2}\sin\sqrt x\,dx = \int_0^\pi 2t\sin t\,dt \]
+<p>Partiell mit \(u = 2t,\ v' = \sin t \Rightarrow u' = 2,\ v = -\cos t\):</p>
+\[ = \Big[-2t\cos t\Big]_0^\pi + \int_0^\pi 2\cos t\,dt = \big(-2\pi\cdot(-1) - 0\big) + \Big[2\sin t\Big]_0^\pi = 2\pi + 0 = 2\pi \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Di 7</span><span class="lv l3">●●●</span> Berechne \(\displaystyle\int x\sqrt{x+1}\,dx\) auf <b>zwei</b> Wegen (partiell und mit Substitution) und zeige, dass beide Ergebnisse gleich sind.</div>
+<details class="sol"><summary>Lösung</summary>
+<p><b>Partiell:</b> \(u = x,\ v' = (x+1)^{1/2} \;\Rightarrow\; u' = 1,\ v = \tfrac23(x+1)^{3/2}\)</p>
+\[ \int x\sqrt{x+1}\,dx = \tfrac23x(x+1)^{3/2} - \tfrac23\int(x+1)^{3/2}dx = \tfrac23x(x+1)^{3/2} - \tfrac4{15}(x+1)^{5/2} + C \]
+<p><b>Substitution:</b> \(t = x+1,\ x = t-1,\ dx = dt\):</p>
+\[ \int(t-1)\sqrt t\,dt = \int\big(t^{3/2} - t^{1/2}\big)dt = \tfrac25t^{5/2} - \tfrac23t^{3/2} + C = \tfrac25(x+1)^{5/2} - \tfrac23(x+1)^{3/2} + C \]
+<p><b>Vergleich:</b> Im partiellen Ergebnis \(x = t - 1\) einsetzen:</p>
+\[ \tfrac23(t-1)t^{3/2} - \tfrac4{15}t^{5/2} = \tfrac{10}{15}t^{5/2} - \tfrac23t^{3/2} - \tfrac4{15}t^{5/2} = \tfrac25t^{5/2} - \tfrac23t^{3/2}\ ✓ \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">Di 8</span><span class="lv l3">●●●</span> \(\displaystyle\int \sin(\ln x)\,dx\) für \(x \gt 0\) (optional)</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Trick \(1\cdot\sin(\ln x)\) und dann Phönix. Sei \(I = \int\sin(\ln x)\,dx\).</p>
+<p>1. Schritt: \(u = \sin(\ln x),\ v' = 1 \;\Rightarrow\; u' = \cos(\ln x)\cdot\tfrac1x,\ v = x\)</p>
+\[ I = x\sin(\ln x) - \int\cos(\ln x)\,dx \]
+<p>2. Schritt: \(u = \cos(\ln x),\ v' = 1 \;\Rightarrow\; u' = -\sin(\ln x)\cdot\tfrac1x,\ v = x\)</p>
+\[ \int\cos(\ln x)\,dx = x\cos(\ln x) + \int\sin(\ln x)\,dx = x\cos(\ln x) + I \]
+\[ I = x\sin(\ln x) - x\cos(\ln x) - I \;\Rightarrow\; I = \tfrac x2\big(\sin(\ln x) - \cos(\ln x)\big) + C \]
+</details></div>
+</div>
+</section>
+
+<!-- ===================================================== GEMISCHT -->
+<section id="gemischt">
+<h2><span class="num">7</span> Gemischte Aufgaben: Welche Methode?</h2>
+<p>Entscheide <b>zuerst</b>, bevor du rechnest: <span class="tag sub">Substitution</span>, <span class="tag part">Partiell</span> oder <span class="tag both">Beides</span>. Schreib die Entscheidung auf und prüfe sie mit dem ersten Satz der Lösung.</p>
+
+<div class="task"><div class="tq"><span class="tn">G1</span><span class="lv l1">●</span> \(\displaystyle\int 2x\,e^{x^2}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag sub">Substitution</span>, denn \(2x\) ist die innere Ableitung von \(x^2\). \(t = x^2,\ dt = 2x\,dx\):</p>
+\[ \int 2xe^{x^2}dx = \int e^t\,dt = e^{x^2} + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G2</span><span class="lv l1">●</span> \(\displaystyle\int x\,e^{3x}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag part">Partiell</span>, denn \(x\) ist <i>nicht</i> die Ableitung von \(3x\) (das wäre 3). \(u = x,\ v = \tfrac13e^{3x}\):</p>
+\[ \int xe^{3x}dx = \tfrac13xe^{3x} - \tfrac13\int e^{3x}dx = \tfrac13xe^{3x} - \tfrac19e^{3x} + C = e^{3x}\Big(\tfrac x3 - \tfrac19\Big) + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G3</span><span class="lv l2">●●</span> \(\displaystyle\int \frac{\ln x}{x}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag sub">Substitution</span>: \(\tfrac1x\) ist die Ableitung von \(\ln x\). \(t = \ln x,\ dt = \tfrac1x\,dx\):</p>
+\[ \int\frac{\ln x}{x}dx = \int t\,dt = \tfrac12t^2 + C = \tfrac12(\ln x)^2 + C \]
+<p>(Partiell mit \(u = \ln x,\ v' = \tfrac1x\) geht auch, das ist ein Phönix: \(I = (\ln x)^2 - I\).)</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G4</span><span class="lv l1">●</span> \(\displaystyle\int x\cos(x^2)\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag sub">Substitution</span>, \(t = x^2,\ dt = 2x\,dx \Rightarrow x\,dx = \tfrac12dt\):</p>
+\[ \int x\cos(x^2)\,dx = \tfrac12\int\cos t\,dt = \tfrac12\sin(x^2) + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G5</span><span class="lv l2">●●</span> \(\displaystyle\int x^2\cos x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag part">Partiell</span>, zweimal. \(u = x^2,\ v = \sin x\):</p>
+\[ \int x^2\cos x\,dx = x^2\sin x - \int 2x\sin x\,dx \overset{\text{Sa 2}}{=} x^2\sin x - 2\big(-x\cos x + \sin x\big) + C \]
+\[ = x^2\sin x + 2x\cos x - 2\sin x + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G6</span><span class="lv l1">●</span> \(\displaystyle\int \sin x\cos x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag sub">Substitution</span>: \(t = \sin x,\ dt = \cos x\,dx\):</p>
+\[ \int\sin x\cos x\,dx = \int t\,dt = \tfrac12\sin^2x + C \]
+<p>(Mit \(t = \cos x\) erhält man \(-\tfrac12\cos^2x + C\). Das ist dasselbe bis auf eine Konstante, weil \(\sin^2 x = 1 - \cos^2 x\).)</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G7</span><span class="lv l2">●●</span> \(\displaystyle\int x\,(x-1)^5\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag sub">Substitution</span> (am schnellsten) oder <span class="tag part">Partiell</span>. Mit \(t = x-1,\ x = t+1,\ dx = dt\):</p>
+\[ \int(t+1)t^5dt = \int\big(t^6 + t^5\big)dt = \tfrac17(x-1)^7 + \tfrac16(x-1)^6 + C \]
+<p>Partiell mit \(u = x,\ v = \tfrac16(x-1)^6\) erhält man \(\tfrac16x(x-1)^6 - \tfrac1{42}(x-1)^7 + C\). Das ist dasselbe Ergebnis (\(x = t+1\) einsetzen).</p>
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G8</span><span class="lv l2">●●</span> \(\displaystyle\int x^3\ln x\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag part">Partiell</span>, \(u = \ln x,\ v' = x^3 \Rightarrow u' = \tfrac1x,\ v = \tfrac14x^4\):</p>
+\[ \int x^3\ln x\,dx = \tfrac14x^4\ln x - \int\tfrac14x^3dx = \tfrac14x^4\ln x - \tfrac1{16}x^4 + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G9</span><span class="lv l1">●</span> \(\displaystyle\int \cos x\cdot e^{\sin x}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag sub">Substitution</span>, \(\cos x\) ist die Ableitung von \(\sin x\). \(t = \sin x\):</p>
+\[ \int\cos x\,e^{\sin x}dx = \int e^t\,dt = e^{\sin x} + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G10</span><span class="lv l2">●●</span> \(\displaystyle\int x\sin(2x)\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag part">Partiell</span>, \(u = x,\ v' = \sin(2x) \Rightarrow v = -\tfrac12\cos(2x)\):</p>
+\[ \int x\sin(2x)\,dx = -\tfrac12x\cos(2x) + \tfrac12\int\cos(2x)\,dx = -\tfrac12x\cos(2x) + \tfrac14\sin(2x) + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G11</span><span class="lv l3">●●●</span> \(\displaystyle\int \cos\big(\sqrt x\big)\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag both">Beides</span>: \(t = \sqrt x,\ dx = 2t\,dt\), dann partiell mit \(u = 2t,\ v' = \cos t\):</p>
+\[ \int\cos\sqrt x\,dx = \int2t\cos t\,dt = 2t\sin t - \int2\sin t\,dt = 2t\sin t + 2\cos t + C \]
+\[ = 2\sqrt x\,\sin\sqrt x + 2\cos\sqrt x + C \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G12</span><span class="lv l2">●●</span> \(\displaystyle\int_0^1 \frac{x}{x^2+1}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag sub">Substitution</span>, \(t = x^2+1,\ dt = 2x\,dx\). Grenzen: \(t(0) = 1,\ t(1) = 2\):</p>
+\[ \int_0^1\frac{x}{x^2+1}dx = \tfrac12\int_1^2\frac1t\,dt = \tfrac12\Big[\ln t\Big]_1^2 = \tfrac12\ln 2 \approx 0{,}347 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G13</span><span class="lv l2">●●</span> \(\displaystyle\int_0^1 x\,e^{-x}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag part">Partiell</span>, Stammfunktion aus Sa 3:</p>
+\[ \int_0^1xe^{-x}dx = \Big[-(x+1)e^{-x}\Big]_0^1 = -2e^{-1} - (-1) = 1 - \frac2e \approx 0{,}264 \]
+</details></div>
+
+<div class="task"><div class="tq"><span class="tn">G14</span><span class="lv l2">●●</span> \(\displaystyle\int \frac{x}{\sqrt{x^2+4}}\,dx\)</div>
+<details class="sol"><summary>Lösung</summary>
+<p><span class="tag sub">Substitution</span>, \(t = x^2+4,\ x\,dx = \tfrac12dt\):</p>
+\[ \int\frac{x}{\sqrt{x^2+4}}dx = \tfrac12\int t^{-1/2}dt = \tfrac12\cdot2t^{1/2} + C = \sqrt{x^2+4} + C \]
+</details></div>
+</section>
+
+<!-- ===================================================== PROBE-HÜ -->
+<section id="probe">
+<h2><span class="num">8</span> Probe-HÜ (Dienstag)</h2>
+<div class="exam-head">
+  <div><b>Bearbeitungszeit:</b> 30 Minuten · <b>Hilfsmittel:</b> keine · <b>Punkte:</b> 25</div>
+  <div class="timer">
+    <span id="timerDisplay">30:00</span>
+    <button class="btn" id="timerStart">Start</button>
+    <button class="btn ghost" id="timerReset">Zurücksetzen</button>
+  </div>
+</div>
+<p class="small">Schreib auf Papier, ohne in Theorie oder Lösungen zu schauen. Erst nach Ablauf der Zeit aufklappen.</p>
+
+<div class="task exam"><div class="tq"><span class="tn">1</span><span class="pts">2 P</span> Berechne \(\displaystyle\int (3x-1)\,e^x\,dx\).</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Partiell, \(u = 3x-1,\ v' = e^x \Rightarrow u' = 3,\ v = e^x\):</p>
+\[ \int(3x-1)e^xdx = (3x-1)e^x - \int3e^xdx = (3x-1)e^x - 3e^x + C = (3x-4)\,e^x + C \]
+<p class="pt">1 P Ansatz und Einsetzen · 1 P Ergebnis</p>
+</details></div>
+
+<div class="task exam"><div class="tq"><span class="tn">2</span><span class="pts">2 P</span> Berechne \(\displaystyle\int x^2\,e^{x^3}\,dx\).</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Substitution, \(t = x^3,\ dt = 3x^2dx \Rightarrow x^2dx = \tfrac13dt\):</p>
+\[ \int x^2e^{x^3}dx = \tfrac13\int e^tdt = \tfrac13e^{x^3} + C \]
+<p class="pt">1 P Methode erkannt · 1 P Ergebnis</p>
+</details></div>
+
+<div class="task exam"><div class="tq"><span class="tn">3</span><span class="pts">3 P</span> Berechne exakt: \(\displaystyle\int_1^e x^3\ln x\,dx\).</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(u = \ln x,\ v' = x^3 \Rightarrow u' = \tfrac1x,\ v = \tfrac14x^4\) (siehe G8):</p>
+\[ \int_1^ex^3\ln x\,dx = \Big[\tfrac14x^4\ln x - \tfrac1{16}x^4\Big]_1^e = \Big(\tfrac14e^4 - \tfrac1{16}e^4\Big) - \Big(0 - \tfrac1{16}\Big) = \frac{3e^4+1}{16} \approx 10{,}30 \]
+<p class="pt">1 P richtige Wahl von u · 1 P Stammfunktion · 1 P Grenzen</p>
+</details></div>
+
+<div class="task exam"><div class="tq"><span class="tn">4</span><span class="pts">3 P</span> Berechne exakt: \(\displaystyle\int_0^{\pi/2} x^2\cos x\,dx\).</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Zweimal partiell (siehe G5): \(F(x) = x^2\sin x + 2x\cos x - 2\sin x\)</p>
+\[ \int_0^{\pi/2}x^2\cos x\,dx = \Big(\tfrac{\pi^2}{4}\cdot1 + 0 - 2\Big) - (0 + 0 - 0) = \frac{\pi^2}{4} - 2 \approx 0{,}467 \]
+<p class="pt">2 P Stammfunktion (zwei Schritte) · 1 P Grenzen</p>
+</details></div>
+
+<div class="task exam"><div class="tq"><span class="tn">5</span><span class="pts">3 P</span> Berechne \(\displaystyle\int e^{-x}\sin x\,dx\).</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Phönix. Sei \(I = \int e^{-x}\sin x\,dx\). 1. Schritt: \(u = \sin x,\ v' = e^{-x} \Rightarrow v = -e^{-x}\):</p>
+\[ I = -e^{-x}\sin x + \int e^{-x}\cos x\,dx \]
+<p>2. Schritt: \(u = \cos x,\ v = -e^{-x}\):</p>
+\[ \int e^{-x}\cos x\,dx = -e^{-x}\cos x - \int e^{-x}\sin x\,dx = -e^{-x}\cos x - I \]
+\[ I = -e^{-x}\sin x - e^{-x}\cos x - I \;\Rightarrow\; I = -\tfrac12e^{-x}\big(\sin x + \cos x\big) + C \]
+<p class="pt">1 P je Schritt · 1 P Auflösen nach I</p>
+</details></div>
+
+<div class="task exam"><div class="tq"><span class="tn">6</span><span class="pts">3 P</span> Berechne exakt: \(\displaystyle\int_0^4 e^{\sqrt x}\,dx\).</div>
+<details class="sol"><summary>Lösung</summary>
+<p>\(t = \sqrt x,\ dx = 2t\,dt\). Grenzen \(0 \to 0,\ 4 \to 2\). Dann partiell:</p>
+\[ \int_0^4e^{\sqrt x}dx = \int_0^2 2te^t\,dt = \Big[2(t-1)e^t\Big]_0^2 = 2e^2 - (-2) = 2e^2 + 2 \approx 16{,}78 \]
+<p class="pt">1 P Substitution mit Grenzen · 1 P partiell · 1 P Ergebnis</p>
+</details></div>
+
+<div class="task exam"><div class="tq"><span class="tn">7</span><span class="pts">2 P</span> Berechne \(\displaystyle\int \sin x\cdot\cos^3x\,dx\).</div>
+<details class="sol"><summary>Lösung</summary>
+<p>Substitution, \(t = \cos x,\ dt = -\sin x\,dx\):</p>
+\[ \int\sin x\cos^3x\,dx = -\int t^3dt = -\tfrac14\cos^4x + C \]
+<p class="pt">1 P Methode · 1 P Ergebnis (Vorzeichen!)</p>
+</details></div>
+
+<div class="task exam"><div class="tq"><span class="tn">8</span><span class="pts">7 P</span> <b>Begründungsaufgabe.</b> Für \(n = 0, 1, 2, \dots\) sei \(\displaystyle I_n = \int_0^1 x^n e^x\,dx\).<br>
+a) (2 P) Lisa berechnet \(\int x\,e^x\,dx\) mit \(u = e^x\) und \(v' = x\) und erhält \(\tfrac12x^2e^x - \int\tfrac12x^2e^x\,dx\). Ist das falsch? Begründe, warum ihre Wahl trotzdem ungünstig ist.<br>
+b) (3 P) Zeige mit partieller Integration: \(I_n = e - n\cdot I_{n-1}\) für \(n \ge 1\).<br>
+c) (2 P) Berechne \(I_0\) und damit \(I_1,\ I_2\) und \(I_3\).</div>
+<details class="sol"><summary>Lösung</summary>
+<p><b>a)</b> Die Rechnung ist <b>nicht falsch</b>: Die Formel ist richtig angewendet, denn \(u' = e^x\) und \(v = \tfrac12x^2\). Die Wahl ist aber <b>ungünstig</b>, weil das Restintegral \(\int\tfrac12x^2e^x\,dx\) schwieriger ist als das Ausgangsintegral (die Potenz von \(x\) steigt von 1 auf 2). Besser ist \(u = x\) (wird beim Ableiten zu 1) und \(v' = e^x\).</p>
+<p><b>b)</b> \(u = x^n,\ v' = e^x \Rightarrow u' = nx^{n-1},\ v = e^x\):</p>
+\[ I_n = \Big[x^ne^x\Big]_0^1 - \int_0^1 nx^{n-1}e^x\,dx = \big(1\cdot e - 0\big) - n\int_0^1x^{n-1}e^xdx = e - n\cdot I_{n-1} \]
+<p>(Für \(n \ge 1\) ist \(0^n = 0\), deshalb fällt die untere Grenze weg.)</p>
+<p><b>c)</b> \(I_0 = \int_0^1e^xdx = e - 1\)</p>
+\[ I_1 = e - 1\cdot(e-1) = 1,\qquad I_2 = e - 2\cdot1 = e - 2,\qquad I_3 = e - 3(e-2) = 6 - 2e \]
+<p class="pt">a) 1 P „nicht falsch“ · 1 P Begründung &nbsp;|&nbsp; b) 1 P Ansatz · 1 P Grenzen · 1 P Ergebnis &nbsp;|&nbsp; c) 2 P</p>
+</details></div>
+
+<div class="card">
+<b>Selbsteinschätzung</b> (grobe Orientierung):
+<ul>
+<li>22–25 P: Du bist bereit. Am Mittwoch nur noch den Spickzettel lesen.</li>
+<li>17–21 P: Gut. Die Aufgaben, bei denen du Punkte verloren hast, morgen früh noch einmal rechnen.</li>
+<li>12–16 P: Die <a href="#fehler">Fehlerliste</a> durchgehen und je eine Aufgabe pro Typ aus Mo und Di wiederholen.</li>
+<li>unter 12 P: Sa 1, So 2, Mo 3 und Di 5 noch einmal ganz ohne Hilfe rechnen. Das sind die Grundtypen.</li>
+</ul>
+</div>
+</section>
+
+<!-- ===================================================== FEHLER -->
+<section id="fehler">
+<h2><span class="num">9</span> Typische Fehler</h2>
+<h3>9.1 Bei der Substitution</h3>
+<ol class="errors">
+<li><b>dx nicht ersetzt.</b> \(\int\cos(2x)\,dx = \sin(2x)\) ist falsch, richtig ist \(\tfrac12\sin(2x)\). Beim Ersetzen von \(dx = \frac{dt}{g'(x)}\) entsteht der Faktor \(\frac1{g'(x)}\).</li>
+<li><b>Ein x bleibt stehen</b> und man integriert einfach „nach t“ weiter. Im Integral dürfen nach dem Ersetzen nur noch \(t\) und Zahlen vorkommen.</li>
+<li><b>Fehlenden Faktor mit x „ergänzt“.</b> Nur konstante Faktoren darf man ausgleichen. \(\int e^{x^2}dx = \frac{e^{x^2}}{2x}\) ist falsch (Probe durch Ableiten!).</li>
+<li><b>Grenzen nicht umgerechnet</b> (siehe S-Di 6). Oder umgekehrt: Grenzen umgerechnet <i>und</i> zurücksubstituiert, dann werden die falschen Grenzen eingesetzt. Entweder das eine oder das andere!</li>
+<li><b>Rücksubstitution vergessen.</b> Das Ergebnis eines unbestimmten Integrals muss wieder von \(x\) abhängen.</li>
+<li><b>Falsches t gewählt.</b> \(t\) ist die <i>innere</i> Funktion, deren Ableitung (bis auf eine Zahl) als Faktor vorkommt.</li>
+<li><b>Vorzeichen bei cos.</b> \(t = \cos x \Rightarrow dt = -\sin x\,dx\). Das Minus geht oft verloren.</li>
+<li><b>Betrag beim ln vergessen.</b> \(\int\frac{1}{3x-1}dx = \tfrac13\ln|3x-1| + C\).</li>
+<li><b>\(\int\frac{1}{t^3}dt\) für ein \(\ln\) gehalten.</b> \(\ln\) gibt es nur bei \(\frac1t\). Sonst die Potenzregel mit \(t^{-3}\) anwenden.</li>
+</ol>
+<h3>9.2 Bei der partiellen Integration</h3>
+<ol class="errors">
+<li><b>Integral eines Produkts = Produkt der Integrale?</b> Falsch! \(\int x\,e^x\,dx \ne \tfrac12x^2\cdot e^x\). Genau dafür gibt es die partielle Integration.</li>
+<li><b>u und v' vertauscht.</b> Bei \(\int xe^x\,dx\) mit \(u = e^x\) wird das Restintegral schwerer. Faustregel LIATE nutzen. Wenn das Restintegral schwerer aussieht, neu wählen.</li>
+<li><b>v' abgeleitet statt integriert.</b> Zu \(v' = \cos x\) gehört \(v = \sin x\), nicht \(-\sin x\). Merke: \(\int\sin x\,dx = -\cos x\) und \(\int\cos x\,dx = \sin x\).</li>
+<li><b>Minuszeichen vor dem Restintegral nicht verteilt.</b> \(\;-\int(-\cos x)\,dx = +\int\cos x\,dx\). Beim zweiten Schritt immer Klammern setzen: \(x^2e^x - \big(2xe^x - 2e^x\big)\).</li>
+<li><b>Innere Ableitung bei v vergessen.</b> \(v' = e^{2x} \Rightarrow v = \tfrac12e^{2x}\) (nicht \(e^{2x}\)). Ebenso \(v' = e^{-x} \Rightarrow v = -e^{-x}\) und \(v' = \sin(3x) \Rightarrow v = -\tfrac13\cos(3x)\).</li>
+<li><b>Grenzen nur beim Restintegral eingesetzt.</b> Beim bestimmten Integral gehört auch \(u\cdot v\) in eckige Klammern: \(\big[u\cdot v\big]_a^b\).</li>
+<li><b>Phönix: im 2. Schritt die Rollen getauscht.</b> Dann entsteht \(I = I\) und man dreht sich im Kreis. Immer dieselbe Art von Faktor (z.&nbsp;B. die Winkelfunktion) als \(u\) wählen.</li>
+<li><b>Phönix: Faktor beim Auflösen vergessen.</b> Aus \(I = \dots - I\) folgt \(2I = \dots\), also am Ende durch 2 teilen. Bei \(e^{2x}\sin x\) ist es \(\tfrac54I\).</li>
+<li><b>\(\ln x\) „allein“ nicht erkannt.</b> \(\int\ln x\,dx\) geht mit \(1\cdot\ln x\), also \(u = \ln x,\ v' = 1\).</li>
+<li><b>\(\ln\)-Werte falsch.</b> \(\ln 1 = 0\), \(\ln e = 1\), \(\ln(e^2) = 2\). Bei \([\dots]_1^e\) fallen dadurch viele Terme weg.</li>
+<li><b>Substitution: dx nicht ersetzt oder Grenzen nicht umgerechnet.</b> Bei \(t = \sqrt x\) ist \(dx = 2t\,dt\), und aus \(x = 4\) wird \(t = 2\). Bei unbestimmten Integralen am Ende zurücksubstituieren.</li>
+<li><b>\(+C\) vergessen</b> (bei unbestimmten Integralen) bzw. beim Phönix das \(C\) mitten in der Rechnung „mitgeschleppt“. Das \(C\) erst ganz am Ende schreiben.</li>
+<li><b>Keine Probe.</b> Ableiten dauert 30 Sekunden und findet fast jeden Vorzeichenfehler.</li>
+</ol>
+</section>
+
+<!-- ===================================================== SPICKZETTEL -->
+<section id="spick">
+<h2><span class="num">10</span> Spickzettel für Mittwochmorgen</h2>
+<div class="cheat">
+<div><b>Substitution</b>\[\int f\big(g(x)\big)\,g'(x)\,dx = \int f(t)\,dt\]\(t = g(x)\), \(dx = \frac{dt}{g'(x)}\), jedes \(x\) muss sich wegkürzen. Bestimmt: Grenzen mit umrechnen.</div>
+<div><b>Substitution: Muster</b><br>\(\int\frac{f'}{f}dx = \ln|f|\)<br>\(\int g'\,g^n dx = \frac{g^{n+1}}{n+1}\)<br>\(\int g'\,e^{g}dx = e^{g}\)<br>\(\int f(ax+b)\,dx = \frac1aF(ax+b)\)</div>
+<div><b>Partielle Integration</b>\[\int u\,v'\,dx = u\,v - \int u'\,v\,dx\]\[\int_a^b u\,v'\,dx = \big[u\,v\big]_a^b - \int_a^b u'\,v\,dx\]</div>
+<div><b>Wahl von u: LIATE</b><br>Log &gt; Inverse &gt; Algebraisch &gt; Trig &gt; Exp<br>\(u\) = wird beim Ableiten einfacher</div>
+<div><b>Auswendig</b><br>\(\int\ln x\,dx = x\ln x - x\)<br>\(\int xe^x\,dx = (x-1)e^x\)<br>\(\int e^x\sin x\,dx = \tfrac12e^x(\sin x - \cos x)\)<br>\(\int e^x\cos x\,dx = \tfrac12e^x(\sin x + \cos x)\)</div>
+<div><b>Lineare Substitution: Beispiele</b><br>\(\int e^{kx}dx = \tfrac1ke^{kx}\)<br>\(\int\sin(kx)\,dx = -\tfrac1k\cos(kx)\)<br>\(\int\cos(kx)\,dx = \tfrac1k\sin(kx)\)</div>
+<div><b>Methode wählen</b><br>Innere Ableitung als Faktor → Substitution<br>Zwei fremde Typen → partiell<br>\(\sqrt x\) oder \(x^2\) innen → erst Substitution, dann partiell</div>
+<div><b>Nie vergessen</b><br>Klammer ums Restintegral · \(+C\) · Grenzen auch bei \(uv\) · Probe durch Ableiten</div>
+</div>
+</section>
+
+<footer class="foot">Alle Endergebnisse wurden mit Python/SymPy geprüft: Stammfunktionen durch Ableiten, bestimmte Integrale durch exaktes Nachrechnen. Viel Erfolg am Mittwoch!</footer>
+</main>
