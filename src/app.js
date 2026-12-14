@@ -9,7 +9,7 @@ function fmt(v,d){ if(!isFinite(v)) return '–'; d=d==null?6:d; var s=Number(v)
 (function(){
   var el=$('countdown'); if(!el) return;
   var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  var target=new Date(2026,11,16);
+  var target=new Date(2026,11,17);
   var d=Math.round((target-today)/864e5);
   if(d>1) el.textContent='Noch '+d+' Tage bis zur HÜ';
   else if(d===1) el.textContent='Morgen ist die HÜ: Probe-HÜ schreiben!';

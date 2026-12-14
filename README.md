@@ -1,6 +1,6 @@
 # Lernpaket: Integration durch Substitution & partielle Integration
 
-Lernseite für den Mathe-LK (Q13) zur HÜ am 16.12.2026.
+Lernseite für den Mathe-LK (Q13) zur HÜ am 17.12.2026.
 
 **Seite öffnen:** `index.html` im Browser öffnen. Die Datei ist eigenständig und funktioniert offline (KaTeX und Schriften sind eingebettet).
 

@@ -24,7 +24,7 @@ const html=`<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Substitution &amp; partielle Integration – Lernpaket zur HÜ am 16.12.2026</title>
+<title>Substitution &amp; partielle Integration – Lernpaket zur HÜ am 17.12.2026</title>
 <meta name="claude:search" content="Lernseite für Mathe-LK zur Integration durch Substitution und partiellen Integration. Mit Theorie, Lernplan zum Abhaken, Übungsaufgaben mit aufklappbaren Lösungen, Probe-HÜ mit Timer, Fehlerliste und Spickzettel. Interaktive Werkzeuge: Funktionsplotter mit Flächenrechner, Ableitungs-Probe, Flächenbild der Formel und LIATE-Trainer.">
 <style>${kcss}</style>
 <style>${css}</style>
