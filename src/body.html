@@ -9,6 +9,7 @@
 
 <nav class="topnav" aria-label="Inhalt">
   <div class="wrap navrow">
+    <a href="#werkzeugkasten">Werkzeugkasten</a>
     <a href="#substitution">Substitution</a>
     <a href="#theorie">Partielle</a>
     <a href="#werkzeuge">Werkzeuge</a>
@@ -25,6 +26,194 @@
 <main class="wrap">
 
 <p class="nojs" id="nojs">Hinweis: Die Formeln und das Aufklappen der Lösungen funktionieren immer. Die <b>interaktiven Werkzeuge</b>, der Timer und das Abhaken im Lernplan brauchen JavaScript. Falls sie nicht reagieren (z.&nbsp;B. in der Vorschau der Dateien-App), die Datei in einem Browser öffnen.</p>
+
+<!-- ===================================================== WERKZEUGKASTEN -->
+<section id="werkzeugkasten">
+<h2><span class="num">0</span> Werkzeugkasten: Ableiten, Aufleiten, Umformen</h2>
+<p>Beide Integrationsverfahren scheitern fast nie an der Idee, sondern an den kleinen Schritten dazwischen: richtig ableiten, richtig aufleiten, vorher geschickt umschreiben. Hier steht alles, was du dafür brauchst. Unten gibt es einen <a href="#drill">Schnelltrainer</a> zum Üben.</p>
+
+<h3>0.1 Ableiten und Aufleiten auf einen Blick</h3>
+<p>Aufleiten ist Ableiten rückwärts. Deshalb kannst du <b>jede Stammfunktion durch Ableiten prüfen</b>.</p>
+<div class="cols2">
+<div>
+<table class="decide">
+  <thead><tr><th>Funktion \(f(x)\)</th><th>Ableitung \(f'(x)\)</th></tr></thead>
+  <tbody>
+    <tr><td>\(x^n\)</td><td>\(n\cdot x^{n-1}\)</td></tr>
+    <tr><td>\(\sqrt x = x^{1/2}\)</td><td>\(\frac{1}{2\sqrt x}\)</td></tr>
+    <tr><td>\(\frac1x = x^{-1}\)</td><td>\(-\frac1{x^2}\)</td></tr>
+    <tr><td>\(e^x\)</td><td>\(e^x\)</td></tr>
+    <tr><td>\(e^{3x+1}\)</td><td>\(3\,e^{3x+1}\)</td></tr>
+    <tr><td>\(\ln x\)</td><td>\(\frac1x\)</td></tr>
+    <tr><td>\(\ln\big(x^2+1\big)\)</td><td>\(\frac{2x}{x^2+1}\)</td></tr>
+    <tr><td>\(\sin x\)</td><td>\(\cos x\)</td></tr>
+    <tr><td>\(\cos x\)</td><td>\(-\sin x\)</td></tr>
+    <tr><td>\(\sin(2x+1)\)</td><td>\(2\cos(2x+1)\)</td></tr>
+  </tbody>
+</table>
+</div>
+<div>
+<table class="decide">
+  <thead><tr><th>Funktion \(f(x)\)</th><th>Stammfunktion \(F(x)\)</th></tr></thead>
+  <tbody>
+    <tr><td>\(x^n\ (n\ne-1)\)</td><td>\(\frac{1}{n+1}x^{n+1}\)</td></tr>
+    <tr><td>\(\frac1x\)</td><td>\(\ln|x|\) <span class="small">(Ausnahme!)</span></td></tr>
+    <tr><td>\(\sqrt x\)</td><td>\(\frac23x^{3/2}\)</td></tr>
+    <tr><td>\(\frac1{\sqrt x}\)</td><td>\(2\sqrt x\)</td></tr>
+    <tr><td>\(\frac1{x^3} = x^{-3}\)</td><td>\(-\frac{1}{2x^2}\)</td></tr>
+    <tr><td>\(e^x\)</td><td>\(e^x\)</td></tr>
+    <tr><td>\(e^{3x+1}\)</td><td>\(\frac13e^{3x+1}\)</td></tr>
+    <tr><td>\(\sin(3x)\)</td><td>\(-\frac13\cos(3x)\)</td></tr>
+    <tr><td>\(\cos(3x)\)</td><td>\(\frac13\sin(3x)\)</td></tr>
+    <tr><td>\((2x+1)^4\)</td><td>\(\frac1{10}(2x+1)^5\)</td></tr>
+    <tr><td>\(\frac1{2x+1}\)</td><td>\(\frac12\ln|2x+1|\)</td></tr>
+    <tr><td>\(\ln x\)</td><td>\(x\ln x - x\) <span class="small">(partiell)</span></td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+
+<h3>0.2 Die Regeln beim Ableiten</h3>
+<table class="decide">
+  <thead><tr><th>Regel</th><th>Formel</th><th>Beispiel</th></tr></thead>
+  <tbody>
+    <tr><td><b>Faktor und Summe</b></td><td>\((c\cdot f)' = c\cdot f'\), \((f+g)' = f'+g'\)</td><td>\((3x^2 + 5x)' = 6x + 5\)</td></tr>
+    <tr><td><b>Produktregel</b></td><td>\((u\cdot v)' = u'v + uv'\)</td><td>\((x^2\sin x)' = 2x\sin x + x^2\cos x\)</td></tr>
+    <tr><td><b>Kettenregel</b></td><td>\(\big(f(g(x))\big)' = f'(g(x))\cdot g'(x)\)<br><span class="small">äußere Ableitung mal innere Ableitung</span></td><td>\(\big((x^2+1)^3\big)' = 3(x^2+1)^2\cdot 2x\)</td></tr>
+    <tr><td><b>Quotientenregel</b></td><td>\(\Big(\frac uv\Big)' = \frac{u'v - uv'}{v^2}\)</td><td>\(\Big(\frac{\sin x}{x}\Big)' = \frac{x\cos x - \sin x}{x^2}\)</td></tr>
+  </tbody>
+</table>
+<p class="tip"><b>Wo braucht man das beim Integrieren?</b> Bei der Substitution bestimmst du \(\frac{dt}{dx}\) (oft mit der Kettenregel). Bei der partiellen Integration bestimmst du \(u'\), und bei der Probe leitest du das Ergebnis mit der Produktregel ab.</p>
+
+<h3>0.3 Der sin-cos-Kreis</h3>
+<div class="cols2">
+<div class="trig-circle" aria-label="Kreis: sin, cos, minus sin, minus cos">
+<svg viewBox="0 0 260 260" width="100%" role="img">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#arr)" class="arrows">
+    <path d="M160 52 Q205 60 212 100"/>
+    <path d="M212 160 Q205 200 160 208"/>
+    <path d="M100 208 Q55 200 48 160"/>
+    <path d="M48 100 Q55 60 100 52"/>
+  </g>
+  <g font-size="21" font-weight="700" text-anchor="middle" fill="currentColor" class="labels">
+    <text x="130" y="48">sin x</text>
+    <text x="214" y="137">cos x</text>
+    <text x="130" y="228">−sin x</text>
+    <text x="46" y="137">−cos x</text>
+  </g>
+  <text x="130" y="128" font-size="13" text-anchor="middle" fill="currentColor" opacity=".75">Ableiten:</text>
+  <text x="130" y="146" font-size="13" text-anchor="middle" fill="currentColor" opacity=".75">im Uhrzeigersinn</text>
+</svg>
+</div>
+<div>
+<p><b>Ableiten</b> heißt einen Schritt <b>im Uhrzeigersinn</b>: \(\sin \to \cos \to -\sin \to -\cos \to \sin\).</p>
+<p><b>Aufleiten</b> heißt einen Schritt <b>gegen den Uhrzeigersinn</b>:</p>
+\[ \int\sin x\,dx = -\cos x + C \qquad \int\cos x\,dx = \sin x + C \]
+<p class="tip">Merksatz: „Beim Aufleiten von <b>sin</b> kommt ein <b>Minus</b>.“ Im Zweifel ableiten und prüfen: \((-\cos x)' = \sin x\) ✓</p>
+</div>
+</div>
+
+<h3>0.4 Umformungen vor dem Integrieren</h3>
+<p>Fast jedes „schwierige“ Integral wird leicht, wenn man es vorher in <b>Potenzen von \(x\)</b> oder in eine <b>Summe</b> umschreibt.</p>
+<div class="rules">
+<div class="card"><b>Wurzeln als Potenzen</b><br>
+\(\sqrt x = x^{1/2}\), \(\sqrt[3]{x} = x^{1/3}\), \(\sqrt{x^3} = x^{3/2}\)<br>
+Beispiel: \(x\sqrt x = x^1\cdot x^{1/2} = x^{3/2}\)</div>
+<div class="card"><b>x im Nenner: negativer Exponent</b><br>
+\(\frac1{x^2} = x^{-2}\), \(\frac{1}{\sqrt x} = x^{-1/2}\), \(\frac{3}{x^4} = 3x^{-4}\)<br>
+Achtung: \(\frac{1}{3x^2} = \frac13x^{-2}\), die 3 bleibt im Nenner.</div>
+<div class="card"><b>Potenzgesetze</b><br>
+\(x^a\cdot x^b = x^{a+b}\), \(\frac{x^a}{x^b} = x^{a-b}\), \((x^a)^b = x^{a\cdot b}\)<br>
+Beispiel: \(\frac{x^2}{\sqrt x} = x^{2-\frac12} = x^{3/2}\)</div>
+<div class="card"><b>Bruch mit Summe im Zähler aufteilen</b><br>
+\(\frac{x^2+3}{x} = \frac{x^2}{x} + \frac3x = x + \frac3x\)<br>
+Achtung: Eine Summe im <b>Nenner</b> darf man so <b>nicht</b> aufteilen: \(\frac{1}{x+1} \ne \frac1x + 1\).</div>
+<div class="card"><b>Ausmultiplizieren</b> (wenn keine Kettenregel passt)<br>
+\((x+1)^2 = x^2+2x+1\), \(x(x^2-4) = x^3-4x\)<br>
+Bei \((2x+1)^4\) <b>nicht</b> ausmultiplizieren, sondern lineare Substitution: \(\frac1{10}(2x+1)^5\).</div>
+<div class="card"><b>e-Gesetze</b><br>
+\(e^{a+b} = e^a\cdot e^b\), \(e^{2x} = \big(e^x\big)^2\), \(\frac{e^{2x}}{e^x} = e^x\), \(e^{\ln x} = x\)<br>
+Beispiel: \(e^{x+2} = e^2\cdot e^x\), dabei ist \(e^2\) nur eine Zahl.</div>
+<div class="card"><b>ln-Gesetze</b><br>
+\(\ln(a\cdot b) = \ln a + \ln b\), \(\ln\frac ab = \ln a - \ln b\), \(\ln(x^n) = n\ln x\)<br>
+\(\ln 1 = 0\), \(\ln e = 1\), \(\ln(e^x) = x\)</div>
+<div class="card"><b>Trigonometrie</b><br>
+\(\sin^2x + \cos^2x = 1\), also \(\cos^2x = 1 - \sin^2x\)<br>
+\(\tan x = \frac{\sin x}{\cos x}\), \(\sin^2x\) heißt \((\sin x)^2\)</div>
+</div>
+
+<h3>0.5 Fallen beim Ableiten und Aufleiten</h3>
+<ol class="errors">
+<li>\(\int\frac{1}{x^2}dx\) ist <b>nicht</b> \(\ln(x^2)\). Das \(\ln\) gibt es nur bei \(\frac1x\). Richtig: \(\int x^{-2}dx = \frac{x^{-1}}{-1} = -\frac1x\).</li>
+<li>Potenzregel bei \(x^{-1}\): \(\frac{x^0}{0}\) geht nicht, deshalb die Ausnahme \(\int\frac1x\,dx = \ln|x|\).</li>
+<li>\(\int(2x+1)^3dx\) ist <b>nicht</b> \(\frac14(2x+1)^4\). Durch die innere Ableitung 2 teilen: \(\frac18(2x+1)^4\).</li>
+<li>Kettenregel beim Ableiten vergessen: \(\big(e^{x^2}\big)' = 2x\,e^{x^2}\), nicht \(e^{x^2}\).</li>
+<li>Beim Aufleiten durch etwas mit \(x\) teilen: \(\int e^{x^2}dx \ne \frac{e^{x^2}}{2x}\). Teilen darf man nur durch Zahlen.</li>
+<li>\(\big(\ln(3x)\big)' = \frac{3}{3x} = \frac1x\). Der Faktor 3 kürzt sich weg, weil \(\ln(3x) = \ln 3 + \ln x\).</li>
+<li>\(\int\frac{1}{2x}dx\): Sowohl \(\frac12\ln|x|\) als auch \(\frac12\ln|2x|\) sind richtig. Sie unterscheiden sich nur um die Konstante \(\frac12\ln 2\).</li>
+<li>\((2x)^3 = 8x^3\), nicht \(2x^3\). Klammern beim Potenzieren immer ganz auflösen.</li>
+<li>\(\sqrt{x^2+1} \ne x + 1\). Wurzeln aus Summen lassen sich nicht aufteilen.</li>
+<li>Vorzeichen bei \(\cos\): \((\cos x)' = -\sin x\) und \(\int\sin x\,dx = -\cos x\).</li>
+</ol>
+
+<h3 id="drill">0.6 Schnelltrainer</h3>
+<p>Überlege dir die Antwort im Kopf oder auf Papier, dann deck die Lösung auf. Mit „Nochmal“ kommt die Karte später wieder.</p>
+<div class="drill">
+  <div class="controls drill-filter">
+    <button class="btn" data-f="all">Alle</button>
+    <button class="btn ghost" data-f="D">Ableiten</button>
+    <button class="btn ghost" data-f="A">Aufleiten</button>
+    <button class="btn ghost" data-f="U">Umformen</button>
+  </div>
+  <div class="drill-cards">
+    <div class="dcard" data-c="D"><div class="dq"><span class="dk">Ableiten</span> \(f(x) = x^5 - 3x^2 + 7\)</div><details class="sol"><summary>Lösung</summary><p>\(f'(x) = 5x^4 - 6x\). Die Konstante 7 fällt weg.</p></details></div>
+    <div class="dcard" data-c="D"><div class="dq"><span class="dk">Ableiten</span> \(f(x) = \sqrt x\)</div><details class="sol"><summary>Lösung</summary><p>\(f(x) = x^{1/2} \Rightarrow f'(x) = \tfrac12x^{-1/2} = \frac{1}{2\sqrt x}\)</p></details></div>
+    <div class="dcard" data-c="D"><div class="dq"><span class="dk">Ableiten</span> \(f(x) = \frac1{x^3}\)</div><details class="sol"><summary>Lösung</summary><p>\(f(x) = x^{-3} \Rightarrow f'(x) = -3x^{-4} = -\frac3{x^4}\)</p></details></div>
+    <div class="dcard" data-c="D"><div class="dq"><span class="dk">Ableiten</span> \(f(x) = e^{-2x}\)</div><details class="sol"><summary>Lösung</summary><p>Kettenregel, innere Ableitung \(-2\): \(f'(x) = -2e^{-2x}\)</p></details></div>
+    <div class="dcard" data-c="D"><div class="dq"><span class="dk">Ableiten</span> \(f(x) = \ln(3x)\)</div><details class="sol"><summary>Lösung</summary><p>\(f'(x) = \frac{1}{3x}\cdot3 = \frac1x\)</p></details></div>
+    <div class="dcard" data-c="D"><div class="dq"><span class="dk">Ableiten</span> \(f(x) = \sin(4x)\)</div><details class="sol"><summary>Lösung</summary><p>\(f'(x) = 4\cos(4x)\)</p></details></div>
+    <div class="dcard" data-c="D"><div class="dq"><span class="dk">Ableiten</span> \(f(x) = \cos\big(x^2\big)\)</div><details class="sol"><summary>Lösung</summary><p>Äußere Ableitung \(-\sin\), innere \(2x\): \(f'(x) = -2x\sin\big(x^2\big)\)</p></details></div>
+    <div class="dcard" data-c="D"><div class="dq"><span class="dk">Ableiten</span> \(f(x) = x\cdot e^x\)</div><details class="sol"><summary>Lösung</summary><p>Produktregel: \(f'(x) = 1\cdot e^x + x\cdot e^x = (x+1)e^x\)</p></details></div>
+    <div class="dcard" data-c="D"><div class="dq"><span class="dk">Ableiten</span> \(f(x) = \ln\big(x^2+1\big)\)</div><details class="sol"><summary>Lösung</summary><p>\(f'(x) = \frac{1}{x^2+1}\cdot2x = \frac{2x}{x^2+1}\)</p></details></div>
+    <div class="dcard" data-c="D"><div class="dq"><span class="dk">Ableiten</span> \(f(x) = \sqrt{2x+1}\)</div><details class="sol"><summary>Lösung</summary><p>\(f(x) = (2x+1)^{1/2} \Rightarrow f'(x) = \tfrac12(2x+1)^{-1/2}\cdot2 = \frac{1}{\sqrt{2x+1}}\)</p></details></div>
+    <div class="dcard" data-c="D"><div class="dq"><span class="dk">Ableiten</span> \(f(x) = x^2\cdot\ln x\)</div><details class="sol"><summary>Lösung</summary><p>Produktregel: \(f'(x) = 2x\ln x + x^2\cdot\frac1x = 2x\ln x + x\)</p></details></div>
+    <div class="dcard" data-c="D"><div class="dq"><span class="dk">Ableiten</span> \(f(x) = e^{\sin x}\)</div><details class="sol"><summary>Lösung</summary><p>\(f'(x) = e^{\sin x}\cdot\cos x\)</p></details></div>
+
+    <div class="dcard" data-c="A"><div class="dq"><span class="dk">Aufleiten</span> \(\int\big(4x^3 - 2x\big)\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(x^4 - x^2 + C\)</p></details></div>
+    <div class="dcard" data-c="A"><div class="dq"><span class="dk">Aufleiten</span> \(\int\sqrt x\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(\int x^{1/2}dx = \frac{x^{3/2}}{3/2} = \tfrac23x^{3/2} + C\)</p></details></div>
+    <div class="dcard" data-c="A"><div class="dq"><span class="dk">Aufleiten</span> \(\int\frac1{x^2}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(\int x^{-2}dx = \frac{x^{-1}}{-1} = -\frac1x + C\). Kein \(\ln\)!</p></details></div>
+    <div class="dcard" data-c="A"><div class="dq"><span class="dk">Aufleiten</span> \(\int\frac3x\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(3\ln|x| + C\)</p></details></div>
+    <div class="dcard" data-c="A"><div class="dq"><span class="dk">Aufleiten</span> \(\int e^{5x}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(\tfrac15e^{5x} + C\)</p></details></div>
+    <div class="dcard" data-c="A"><div class="dq"><span class="dk">Aufleiten</span> \(\int\sin(2x)\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(-\tfrac12\cos(2x) + C\). Minus beim sin, durch 2 teilen.</p></details></div>
+    <div class="dcard" data-c="A"><div class="dq"><span class="dk">Aufleiten</span> \(\int\cos\big(\tfrac x3\big)\,dx\)</div><details class="sol"><summary>Lösung</summary><p>Innere Ableitung \(\tfrac13\), durch \(\tfrac13\) teilen heißt mal 3: \(3\sin\big(\tfrac x3\big) + C\)</p></details></div>
+    <div class="dcard" data-c="A"><div class="dq"><span class="dk">Aufleiten</span> \(\int(4x-1)^3\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(\tfrac14\cdot\tfrac14(4x-1)^4 = \tfrac1{16}(4x-1)^4 + C\)</p></details></div>
+    <div class="dcard" data-c="A"><div class="dq"><span class="dk">Aufleiten</span> \(\int\frac{1}{2x+1}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(\tfrac12\ln|2x+1| + C\)</p></details></div>
+    <div class="dcard" data-c="A"><div class="dq"><span class="dk">Aufleiten</span> \(\int\frac1{\sqrt x}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(\int x^{-1/2}dx = \frac{x^{1/2}}{1/2} = 2\sqrt x + C\)</p></details></div>
+    <div class="dcard" data-c="A"><div class="dq"><span class="dk">Aufleiten</span> \(\int e^{-x}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(-e^{-x} + C\) (durch \(-1\) teilen)</p></details></div>
+    <div class="dcard" data-c="A"><div class="dq"><span class="dk">Aufleiten</span> \(\int\frac{2}{(x+3)^2}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(\int2(x+3)^{-2}dx = 2\cdot\frac{(x+3)^{-1}}{-1} = -\frac{2}{x+3} + C\)</p></details></div>
+
+    <div class="dcard" data-c="U"><div class="dq"><span class="dk">Umformen</span> \(\int x\sqrt x\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(x\sqrt x = x^{3/2}\), also \(\int x^{3/2}dx = \tfrac25x^{5/2} + C\)</p></details></div>
+    <div class="dcard" data-c="U"><div class="dq"><span class="dk">Umformen</span> \(\int\frac{x^2+3}{x}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>Aufteilen: \(x + \frac3x\), also \(\tfrac12x^2 + 3\ln|x| + C\)</p></details></div>
+    <div class="dcard" data-c="U"><div class="dq"><span class="dk">Umformen</span> \(\int(x+1)^2\,dx\)</div><details class="sol"><summary>Lösung</summary><p>Ausmultiplizieren: \(\int(x^2+2x+1)dx = \tfrac13x^3 + x^2 + x + C\). Oder lineare Substitution: \(\tfrac13(x+1)^3 + C\). Beides ist richtig, die Ergebnisse unterscheiden sich nur um eine Konstante.</p></details></div>
+    <div class="dcard" data-c="U"><div class="dq"><span class="dk">Umformen</span> \(\int\frac{1}{3\sqrt x}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(\frac{1}{3\sqrt x} = \tfrac13x^{-1/2}\), also \(\tfrac13\cdot2\sqrt x = \tfrac23\sqrt x + C\)</p></details></div>
+    <div class="dcard" data-c="U"><div class="dq"><span class="dk">Umformen</span> \(\int\frac{x^3-2x}{x^2}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>Aufteilen: \(\frac{x^3}{x^2} - \frac{2x}{x^2} = x - \frac2x\), also \(\tfrac12x^2 - 2\ln|x| + C\)</p></details></div>
+    <div class="dcard" data-c="U"><div class="dq"><span class="dk">Umformen</span> \(\int e^{x+2}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(e^{x+2} = e^2\cdot e^x\), und \(e^2\) ist eine Zahl: \(e^2\cdot e^x + C = e^{x+2} + C\)</p></details></div>
+    <div class="dcard" data-c="U"><div class="dq"><span class="dk">Umformen</span> \(\int\ln\big(x^3\big)\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(\ln(x^3) = 3\ln x\), also \(3(x\ln x - x) + C = 3x\ln x - 3x + C\)</p></details></div>
+    <div class="dcard" data-c="U"><div class="dq"><span class="dk">Umformen</span> \(\int\frac{x^2}{\sqrt x}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(\frac{x^2}{x^{1/2}} = x^{3/2}\), also \(\tfrac25x^{5/2} + C\)</p></details></div>
+    <div class="dcard" data-c="U"><div class="dq"><span class="dk">Umformen</span> \(\int\frac{e^{2x}+e^x}{e^x}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>Aufteilen: \(\frac{e^{2x}}{e^x} + \frac{e^x}{e^x} = e^x + 1\), also \(e^x + x + C\)</p></details></div>
+    <div class="dcard" data-c="U"><div class="dq"><span class="dk">Umformen</span> \(\int\frac{4}{(2x)^2}\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\((2x)^2 = 4x^2\), also \(\frac{4}{4x^2} = x^{-2}\) und \(\int x^{-2}dx = -\frac1x + C\)</p></details></div>
+    <div class="dcard" data-c="U"><div class="dq"><span class="dk">Umformen</span> \(\int\big(\sin^2x + \cos^2x\big)\,dx\)</div><details class="sol"><summary>Lösung</summary><p>\(\sin^2x + \cos^2x = 1\), also \(\int1\,dx = x + C\)</p></details></div>
+    <div class="dcard" data-c="U"><div class="dq"><span class="dk">Umformen</span> \(\int\frac{x^2-1}{x-1}\,dx\) für \(x\ne1\)</div><details class="sol"><summary>Lösung</summary><p>3. binomische Formel: \(\frac{(x+1)(x-1)}{x-1} = x+1\), also \(\tfrac12x^2 + x + C\)</p></details></div>
+  </div>
+  <div class="controls drill-nav">
+    <button class="btn" id="drillShow">Lösung zeigen</button>
+    <button class="btn ghost" id="drillOk">Gewusst ✓</button>
+    <button class="btn ghost" id="drillAgain">Nochmal ↻</button>
+    <span class="score" id="drillScore"></span>
+  </div>
+</div>
+</section>
 
 <!-- ===================================================== SUBSTITUTION THEORIE -->
 <section id="substitution">
@@ -414,6 +603,7 @@ I &= \tfrac12\,e^x(\sin x-\cos x) + C
 
 <div class="block both"><span class="tag both">Block 1: Vertiefen</span> ca. 50 min</div>
 <ul class="check">
+  <li><label><input type="checkbox" data-k="d3-mi0"><span>15 min zuerst: <a href="#werkzeugkasten">Werkzeugkasten</a> 0.3–0.5 lesen, dann den <a href="#drill">Schnelltrainer</a> einmal durchspielen. Karten mit „Nochmal“ später wiederholen.</span></label></li>
   <li><label><input type="checkbox" data-k="d3-mi1"><span>5 min Warm-up aus dem Kopf: \(\int\ln x\,dx\), \(\int x e^x\,dx\) und beide Formeln.</span></label></li>
   <li><label><input type="checkbox" data-k="d3-mi2"><span>10 min: <a href="#substitution">1.3 d</a> und <a href="#theorie">2.4 c und d</a> lesen (x durch t ausdrücken, Kombination beider Verfahren).</span></label></li>
   <li><label><input type="checkbox" data-k="d3-mi3"><span>20 min: <a href="#di">Di 1, 4, 5, 6</a> (Substitution und partiell kombiniert).</span></label></li>

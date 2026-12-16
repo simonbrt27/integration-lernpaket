@@ -134,3 +134,19 @@ td .katex,.uvtab .katex{white-space:nowrap}
 .block{margin:12px 0 2px;font-size:.9em;color:var(--muted);display:flex;gap:10px;align-items:center}
 .subnav{font-size:.95em;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 14px}
 .flabel .katex{text-transform:none}
+/* Werkzeugkasten */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.rules .card{margin:0;line-height:1.8;overflow-x:auto}
+.trig-circle{max-width:280px;margin:0 auto;color:var(--accent)}
+.trig-circle .labels,.trig-circle text{fill:var(--fg)}
+.drill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 12px}
+.drill .dcard{border-bottom:1px dashed var(--line);padding:8px 0}
+.dq{font-size:1.1em;line-height:2}
+.dk{display:inline-block;font-size:.72em;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:10px;vertical-align:middle}
+.drill-nav,.drill-filter{display:none}
+.drill.js .drill-nav,.drill.js .drill-filter{display:flex}
+.drill.js .dcard{display:none;border:0;min-height:130px;padding:14px 0}
+.drill.js .dcard.active{display:block}
+.drill.js .dq{font-size:1.35em}
+.drill.js details.sol>summary{display:none}
+.drill-done{padding:20px 0;font-size:1.1em}

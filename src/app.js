@@ -257,3 +257,29 @@ function integrate(f,a,b){
   render();
 })();
 })();
+/* ---------- Schnelltrainer ---------- */
+(function(){
+  var box=document.querySelector('.drill'); if(!box) return;
+  box.classList.add('js');
+  var cards=[].slice.call(box.querySelectorAll('.dcard')),wrap=box.querySelector('.drill-cards');
+  var sc=document.getElementById('drillScore'),filter='all',queue=[],cur=-1,first=0,total=0,tried={};
+  var done=document.createElement('div');done.className='drill-done';done.style.display='none';wrap.appendChild(done);
+  function start(){
+    queue=cards.map(function(c,i){return i;}).filter(function(i){return filter==='all'||cards[i].getAttribute('data-c')===filter;});
+    for(var i=queue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=queue[i];queue[i]=queue[j];queue[j]=t;}
+    total=queue.length;first=0;tried={};show();
+  }
+  function show(){
+    cards.forEach(function(c){c.classList.remove('active');var d=c.querySelector('details');if(d)d.open=false;});
+    if(!queue.length){cur=-1;done.style.display='block';done.innerHTML='<b>Alle Karten geschafft!</b> '+first+' von '+total+' beim ersten Versuch gewusst. <button class="btn ghost" id="drillRestart">Neu mischen</button>';
+      document.getElementById('drillRestart').addEventListener('click',start);sc.textContent='';return;}
+    done.style.display='none';cur=queue[0];cards[cur].classList.add('active');
+    sc.textContent='Noch '+queue.length+' von '+total+' Karten';
+  }
+  document.getElementById('drillShow').addEventListener('click',function(){if(cur<0)return;var d=cards[cur].querySelector('details');if(d)d.open=true;});
+  document.getElementById('drillOk').addEventListener('click',function(){if(cur<0)return;if(!tried[cur])first++;queue.shift();show();});
+  document.getElementById('drillAgain').addEventListener('click',function(){if(cur<0)return;tried[cur]=true;queue.shift();queue.splice(Math.min(3,queue.length),0,cur);show();});
+  [].forEach.call(box.querySelectorAll('.drill-filter button'),function(b){b.addEventListener('click',function(){
+    filter=b.getAttribute('data-f');[].forEach.call(box.querySelectorAll('.drill-filter button'),function(x){x.className='btn'+(x===b?'':' ghost');});start();});});
+  start();
+})();

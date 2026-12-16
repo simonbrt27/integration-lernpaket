@@ -1,1 +1,1 @@
-{ "name": "integration-lernpaket", "private": true, "scripts": { "build": "node src/build.js", "check": "python3 check/verify_partiell.py && python3 check/verify_substitution.py" }, "dependencies": { "katex": "^0.16.0" } }
+{ "name": "integration-lernpaket", "private": true, "scripts": { "build": "node src/build.js", "check": "python3 check/verify_partiell.py && python3 check/verify_substitution.py && python3 check/verify_werkzeugkasten.py" }, "dependencies": { "katex": "^0.16.0" } }
